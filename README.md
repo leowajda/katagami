@@ -1,0 +1,32 @@
+# Katagami
+
+Katagami (型紙) are Japanese paper stencils. A dyer cuts a pattern into the paper one time and then prints it on many lengths of cloth.
+
+This repository is such a stencil for software. It is a template for a program that runs on [Bun](https://bun.com) and that you write with [Effect](https://effect.website). A project that you make from it has its types, its rules, its format and its tests from the first minute.
+
+## What it is
+
+- **A template.** You make a project from it with one command. The project is yours and has no link back to this repository.
+- **Configuration and a small skeleton.** You can read the whole template from its folder in a few minutes.
+- **Strict from the first line.** AI agents write most of the code. A check that fails tells the agent what to correct, so the strict path is also the easy path.
+- **Effect first.** The program models its data, its errors and its services with Effect. The checks protect that model.
+
+## What it is not
+
+- **Not a framework.** It has no library of its own. A project keeps one small piece of code from it: a helper for tests.
+- **Not a generator.** No program writes the configuration files. A person maintains each file by hand, and each file is small.
+- **Not a rule collection of its own.** Each check comes from a tool that other people maintain and test.
+- **Not a set of documents.** The files explain themselves. This page gives the reasons.
+
+## Principles
+
+1. **One owner for each concern.** One tool does one job, and no check runs in two tools.
+2. **The maker's set first.** The makers of a tool maintain sets of checks. The template switches those sets on and writes down only its exceptions.
+3. **A reason next to each exception.** A line that switches a check off, or that sets an option, has its reason in the same file. `package.json` cannot hold a comment, so no option of a check is in that file.
+4. **Effect first.** When a general rule and correct Effect code disagree, the rule goes.
+5. **Native Bun.** Where Bun has the command, the template uses it.
+6. **A gap is a gap.** When no maintained tool does a check, the template does not imitate that check. The gap goes on the list at the end of this page.
+
+## Licence
+
+[GNU Affero General Public License, version 3](LICENSE.md).
