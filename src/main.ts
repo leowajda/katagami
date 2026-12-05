@@ -1,4 +1,4 @@
-import * as BunRuntime from "@effect/platform-bun/BunRuntime"
+import { BunRuntime } from "@effect/platform-bun"
 import { Effect } from "effect"
 
 import { Hello } from "./Hello.ts"

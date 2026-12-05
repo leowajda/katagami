@@ -39,6 +39,87 @@ This repository is such a stencil for software. It is a template for a program t
 
 `bun check` is the one gate. It is a script in `package.json` with the name of Bun's own command, so a person and an agent use one name. It runs these checks in sequence: format, types and rules.
 
+## The rules
+
+`.oxlintrc.json` has the rules. This section gives the method behind that file. The numbers are for Oxlint 1.96.0 and `@effect/tsgo` 0.74.4.
+
+### The method
+
+1. **A family is in when the program has its subject.** Oxlint has fifteen families of rules, and `@effect/tsgo` adds one. Eight are in: Effect, TypeScript, JavaScript, modern JavaScript forms, modules, promises, the Node API, and Oxlint's own bug rules. The families for a UI, for other test runners and for JSDoc are out.
+2. **Each category is on, for each family.** The makers of Oxlint put each rule into a category. The template switches on each category as a whole. It does not select rules one at a time.
+3. **Each exception is one line with its reason.** A rule goes off only for one of the six reasons in the table below. A rule gets an option only with a reason on the line above it. The line is in the block of its family in `.oxlintrc.json`.
+4. **Effect first.** Each rule of the Effect team is on, with three exceptions. Two rules check the public API of a library. The Effect team replaced one rule. When an Effect rule and a general rule report the same code, the Effect rule stays: its message names the Effect API to use. When a general rule reports correct Effect code, the general rule goes off.
+5. **A run decides, not a description.** Before a rule goes off, run it on a small piece of code. The description of a rule does not always say what the rule reports.
+6. **An upgrade makes the template stricter.** A new rule arrives with a new version of Oxlint or of `@effect/tsgo`. If it reports the code, the check fails, and a person decides: change the code, or write an exception with its reason.
+
+### The categories
+
+The eight families have 680 rules. Ten of them are in `nursery`, and that category stays off. The other 670 rules are in six categories.
+
+| Category      | Its rules report                    | Rules on   |
+| ------------- | ----------------------------------- | ---------- |
+| `correctness` | Code that is wrong                  | 142 of 142 |
+| `suspicious`  | Code that is probably wrong         | 75 of 75   |
+| `perf`        | Code that is slow                   | 7 of 7     |
+| `pedantic`    | Code that a strict reader questions | 100 of 109 |
+| `style`       | A second form for the same thing    | 209 of 231 |
+| `restriction` | A feature that the project bans     | 89 of 106  |
+
+In total, 622 of 670 rules are on. The three bug categories have no exception.
+
+The makers of Oxlint advise against `restriction` as a whole. Each of its rules bans a feature that is good in some projects. The template goes against this advice on purpose: its job is to ban, and each ban that does not fit has its exception.
+
+### The families
+
+| Family       | Subject                         | Rules on   | Off | Options |
+| ------------ | ------------------------------- | ---------- | --- | ------- |
+| `effecttsgo` | Effect                          | 152 of 155 | 3   | 0       |
+| `typescript` | The TypeScript language         | 103 of 111 | 8   | 4       |
+| `eslint`     | The JavaScript language         | 170 of 183 | 13  | 8       |
+| `unicorn`    | Modern JavaScript forms         | 127 of 137 | 10  | 1       |
+| `import`     | Modules                         | 24 of 31   | 7   | 0       |
+| `promise`    | Promises                        | 12 of 15   | 3   | 0       |
+| `node`       | The Node API                    | 10 of 11   | 1   | 0       |
+| `oxc`        | Bugs that only Oxlint looks for | 24 of 27   | 3   | 0       |
+
+### The reasons for an exception
+
+48 rules are off. Each of them has one of six reasons, and the file gives the reason as a label.
+
+| Label         | Reason                                                               | Rules off | Example                                                                        |
+| ------------- | -------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------ |
+| EFFECT RULE   | An Effect rule reports the same code and names the Effect API to use | 8         | `eslint/no-console` is off, and `effecttsgo/global-console` stays              |
+| TWIN          | A different rule reports the same code                               | 10        | `eslint/no-throw-literal` is off, and `typescript/only-throw-error` stays      |
+| OPPOSITE      | The rule asks for the opposite of a rule that is on                  | 8         | `eslint/no-ternary` is off, because `unicorn/prefer-ternary` is on             |
+| CORRECT CODE  | The rule reports code that is correct in this project                | 17        | `unicorn/throw-new-error` reports each class that extends `Schema.TaggedError` |
+| FORMATTER     | `bun fmt` owns the layout                                            | 2         | `unicorn/number-literal-case` asks for a form that `bun fmt` changes back      |
+| OTHER PROJECT | The rule is for a different kind of project                          | 3         | `effecttsgo/api-stability-leak` checks the public API of a library             |
+
+Thirteen rules are on with an option, under the label OPTION. Each option has its reason on the line above it. One example: `eslint/new-cap` permits a call with a capital letter, because `Schema.Struct(...)` is such a call.
+
+A rule that conflicts with correct code never gets a weaker program as its answer. The rule goes off with its reason, or the code changes.
+
+### What the Effect rules protect
+
+The Effect team maintains 155 rules. This table sorts them by subject.
+
+| Subject                   | Rules | They stop, for example                                                            |
+| ------------------------- | ----- | --------------------------------------------------------------------------------- |
+| Generators and run        | 16    | An effect that never runs; a `yield` with no `*`                                  |
+| Type channels             | 9     | An error type or a requirement type that is wrong or hidden                       |
+| Errors                    | 11    | An error with no tag; `try` and `catch` in Effect code                            |
+| Services and layers       | 13    | A service key that is wrong; a layer that the program provides in the wrong place |
+| Schema                    | 17    | A Schema class with no brand; a decode that can throw                             |
+| Concurrency and resources | 7     | A loop of effects with no concurrency option; a timer made by hand                |
+| Old or unstable API       | 7     | A name from Effect 3; an unstable API that is not on the list                     |
+| Global JavaScript API     | 26    | `Date`, `fetch`, `console`, `process.env`, `JSON` and timers in the program       |
+| Shorter forms             | 41    | A long pattern that one named function of Effect expresses                        |
+| Pipe and imports          | 8     | A second import form; a `pipe` with one step                                      |
+
+- **52 of the 152 rules that are on are off in the Effect team's own default.** They are on here, because an agent can follow a strict rule from the first line.
+- **The options of the Effect rules are in `tsconfig.json`**, in the entry of `@effect/language-service`. There is one import form (`import { Effect } from "effect"`). A function that returns an effect is an `Effect.fn` with a span name. The key of a service and the tag of a class are the name of the class. Each unstable API that the program uses is on a list.
+- **Seven Effect rules are on and silent in this template.** Five are for Effect 3, one is for vitest, and one is for the other import form.
+
 ## Decisions
 
 Each decision has its reason, so that a later reader can judge it again.
@@ -67,7 +148,7 @@ Each decision has its reason, so that a later reader can judge it again.
 - **Three options are new.** `erasableSyntaxOnly` and `noUncheckedSideEffectImports` fit the way Bun runs a file. `exactOptionalPropertyTypes` is a strict option that `bun init` does not write.
 - **One option changes.** `bun init` writes `noPropertyAccessFromIndexSignature` as off. Here it is on.
 - **`jsx` and `allowJs` are gone.** The program has no UI and no JavaScript file.
-- **The types of Bun stay on, also in `src`.** The types of Effect name platform types such as `AbortSignal` and `ReadableStream`. Without `@types/bun`, each of them becomes `any` and the compiler gives no error. A file with fewer types gets a weaker check, not a stricter one.
+- **The types of Bun stay on, also in `src`.** The types of Effect name platform types such as `AbortSignal` and `ReadableStream`. Without `@types/bun`, each of them becomes `any` and the compiler gives no error. A file with fewer types gets a weaker check, not a stricter one. The Effect rules keep `console`, `fetch` and `process` out of the program.
 - **The compiler does not report a name that nothing uses.** The linter owns that check.
 
 ### Rules: the tools
@@ -78,6 +159,14 @@ Each decision has its reason, so that a later reader can judge it again.
 - **One tool reports a problem.** The type check of Bun does not run the Effect rules, and the option `diagnostics: false` switches them off in the editor.
 - **There are no warnings.** A rule is on or off. A report stops `bun check`.
 - **`bun run fix` repairs what a tool can repair.** It applies the safe fixes of Oxlint and then formats. It does not fail when a report stays: `bun check` is the judge.
+
+## Gaps
+
+The template does not do these checks. Where no maintained tool has the check today, the template does not imitate it.
+
+- **A ban on a form of syntax.** This Oxlint has no rule that bans a `class` outside Effect, a `throw` or a loop.
+- **A ban on a disable comment.** A comment can switch a rule off for one line. Oxlint reports only a comment that silences nothing.
+- **Folder zones.** `eslint/no-restricted-imports` can ban an import path for a group of files. The zones are different in each program, so the template sets none.
 
 ## Licence
 

@@ -1,6 +1,29 @@
 {
   "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
 
+  // KATAGAMI: THE RULES
+  //
+  // 1. Each category of rules is on for each family (see "categories").
+  // 2. Each line under "rules" is an exception: a rule that is off, or a rule
+  //    with an option.
+  // 3. The exceptions are in blocks, one block for each family. In a block, a
+  //    label gives the reason for the lines below it:
+  //
+  //    EFFECT RULE    An Effect rule reports the same code and names the Effect API to use.
+  //    TWIN           A different rule reports the same code.
+  //    OPPOSITE       The rule asks for the opposite of a rule that is on.
+  //    CORRECT CODE   The rule reports code that is correct in this project.
+  //    FORMATTER      `bun fmt` owns the layout.
+  //    OTHER PROJECT  The rule is for a different kind of project.
+  //    OPTION         The rule is on with an option.
+  //
+  //    The text after a line names the rule that does the work. The text above
+  //    a line gives the code that the rule reports, or the reason for an option.
+  //
+  // To add an exception, run the rule on a small piece of code first: the
+  // description of a rule does not always say what the rule reports. Then find
+  // the block of the family and the label of your reason, and write the line there.
+
   // THE FAMILIES. One family is one plugin of Oxlint.
   "plugins": [
     "effecttsgo", // Effect: the rules of the Effect team
@@ -27,6 +50,197 @@
   "categories": {
     "correctness": "error", // code that is wrong
     "suspicious": "error", // code that is probably wrong
-    "perf": "error" // code that is slow
+    "perf": "error", // code that is slow
+    "pedantic": "error", // strict rules that can report good code
+    "style": "error", // one form for each thing
+    "restriction": "error", // bans on features of the language
+    "nursery": "off" // rules that their makers do not call stable
+  },
+
+  // THE EXCEPTIONS.
+  "rules": {
+    // ────────────────────────────────────────────────────────────────────────
+    // EFFECT (effecttsgo)
+    // ────────────────────────────────────────────────────────────────────────
+
+    // TWIN: A different rule reports the same code.
+    // The Effect team replaced this rule with global-json and global-json-in-effect.
+    "effecttsgo/prefer-schema-over-json": "off",
+
+    // OTHER PROJECT: The rule is for a different kind of project.
+    // These rules check the public API of a library.
+    "effecttsgo/api-stability-leak": "off",
+    "effecttsgo/missing-pipeable-signature": "off",
+
+    // ────────────────────────────────────────────────────────────────────────
+    // TYPESCRIPT (typescript)
+    // ────────────────────────────────────────────────────────────────────────
+
+    // EFFECT RULE: An Effect rule reports the same code and names the Effect API to use.
+    "typescript/require-await": "off", // effecttsgo/async-function
+
+    // TWIN: A different rule reports the same code.
+    "typescript/no-empty-interface": "off", // typescript/no-empty-object-type: the rule that replaces it
+    "typescript/no-var-requires": "off", // typescript/no-require-imports
+
+    // OPPOSITE: The rule asks for the opposite of a rule that is on.
+    "typescript/non-nullable-type-assertion-style": "off", // typescript/no-non-null-assertion
+    "typescript/promise-function-async": "off", // effecttsgo/async-function
+
+    // CORRECT CODE: The rule reports code that is correct in this project.
+    // The compiler infers the success, error and requirement types of an effect.
+    // A return type that a person writes repeats them, or makes them wider.
+    "typescript/explicit-function-return-type": "off",
+    "typescript/explicit-module-boundary-types": "off",
+    // The types of Effect are not read-only at each level: (effect: Effect.Effect<number>) => ...
+    "typescript/prefer-readonly-parameter-types": "off",
+
+    // OPTION: The rule is on with an option.
+    // The Effect code base writes Array<A> and ReadonlyArray<A>.
+    "typescript/array-type": ["error", { "default": "generic", "readonly": "generic" }],
+    // The default asks for the word "public" on each member. This option bans the word.
+    "typescript/explicit-member-accessibility": ["error", { "accessibility": "no-public" }],
+    // An interface gives a name to the type of a Schema: interface User extends Schema.Schema.Type<typeof User> {}
+    "typescript/no-empty-object-type": ["error", { "allowInterfaces": "with-single-extends" }],
+    // "declare namespace" holds only types. It gives types to a constant with the same name.
+    "typescript/no-namespace": ["error", { "allowDeclarations": true }],
+
+    // ────────────────────────────────────────────────────────────────────────
+    // JAVASCRIPT (eslint)
+    // ────────────────────────────────────────────────────────────────────────
+
+    // EFFECT RULE: An Effect rule reports the same code and names the Effect API to use.
+    "eslint/no-console": "off", // effecttsgo/global-console
+    "eslint/require-await": "off", // effecttsgo/async-function
+
+    // TWIN: A different rule reports the same code.
+    "eslint/arrow-body-style": "off", // effecttsgo/unnecessary-arrow-block
+    "eslint/no-negated-condition": "off", // unicorn/no-negated-condition
+    "eslint/no-throw-literal": "off", // typescript/only-throw-error
+    "eslint/prefer-promise-reject-errors": "off", // typescript/prefer-promise-reject-errors
+
+    // OPPOSITE: The rule asks for the opposite of a rule that is on.
+    "eslint/no-duplicate-imports": "off", // import/consistent-type-specifier-style: "import type" has its own line
+    "eslint/no-ternary": "off", // unicorn/prefer-ternary
+
+    // CORRECT CODE: The rule reports code that is correct in this project.
+    // A module has a service or a Schema class together with its error classes.
+    "eslint/max-classes-per-file": "off",
+    // A number is the argument of a function that names it: Duration.seconds(30)
+    "eslint/no-magic-numbers": "off",
+    // A Schema and its type have one name: const UserId = ..., type UserId = ...
+    "eslint/no-redeclare": "off",
+    // The order of the fields of a Schema is the order of the fields in the encoded value.
+    "eslint/sort-keys": "off",
+
+    // FORMATTER: `bun fmt` owns the layout.
+    "eslint/sort-imports": "off",
+
+    // OPTION: The rule is on with an option.
+    // A sentence continues on the next line of a comment.
+    "eslint/capitalized-comments": ["error", "always", { "ignoreConsecutiveComments": true }],
+    // A generator has no name: Effect.gen(function* () { ... })
+    "eslint/func-names": ["error", "always", { "generators": "never" }],
+    // A, E and R are the type parameters of an effect, and _ is a value that is not used.
+    // A field of a Schema has the name that the data gives it: { x, y }
+    "eslint/id-length": ["error", { "exceptions": ["_"], "exceptionPatterns": ["^[A-Z]$"], "properties": "never" }],
+    // Schema.Struct(...) and Context.Service(...) are calls with a capital letter.
+    "eslint/new-cap": ["error", { "capIsNew": false }],
+    // Stricter than the default: a function does not change a property of its parameter.
+    "eslint/no-param-reassign": ["error", { "props": true }],
+    // _tag is the name that Effect gives to the tag of a value.
+    "eslint/no-underscore-dangle": ["error", { "allow": ["_tag"] }],
+    // A function can name a class or a constant that the file defines below it: Schema.suspend(() => File)
+    "eslint/no-use-before-define": ["error", { "classes": false, "variables": false }],
+    // The default asks for one "const" for all the names of a scope. This option asks for one "const" for each name.
+    "eslint/one-var": ["error", "never"],
+
+    // ────────────────────────────────────────────────────────────────────────
+    // MODERN JAVASCRIPT (unicorn)
+    // ────────────────────────────────────────────────────────────────────────
+
+    // EFFECT RULE: An Effect rule reports the same code and names the Effect API to use.
+    "unicorn/custom-error-definition": "off", // effecttsgo/extends-native-error
+    "unicorn/no-array-for-each": "off", // effecttsgo/prefer-effect-array
+
+    // TWIN: A different rule reports the same code.
+    "unicorn/no-anonymous-default-export": "off", // import/no-default-export
+    "unicorn/no-nested-ternary": "off", // eslint/no-nested-ternary
+
+    // OPPOSITE: The rule asks for the opposite of a rule that is on.
+    // The rule also takes a pipe with Effect.catch(...) at the top of a file for a promise.
+    "unicorn/prefer-top-level-await": "off", // node/no-top-level-await
+
+    // CORRECT CODE: The rule reports code that is correct in this project.
+    // A data model has calls inside calls: Schema.Array(Schema.Option(Schema.Array(Schema.Struct({ ... }))))
+    "unicorn/max-nested-calls": "off",
+    // The rule takes the function in Array.map(users, format) for a "this" argument.
+    "unicorn/no-array-method-this-argument": "off",
+    // The rule reports the reduce of Effect in a pipe: pipe(words, Array.reduce("", longer))
+    "unicorn/no-array-reduce": "off",
+    // The rule takes "extends Schema.TaggedError<Failure>()(...)" for an error with no "new".
+    "unicorn/throw-new-error": "off",
+
+    // FORMATTER: `bun fmt` owns the layout.
+    "unicorn/number-literal-case": "off",
+
+    // OPTION: The rule is on with an option.
+    // A module with the name of its service or its Schema class has a capital letter: Hello.ts
+    "unicorn/filename-case": ["error", { "cases": { "kebabCase": true, "pascalCase": true } }],
+
+    // ────────────────────────────────────────────────────────────────────────
+    // MODULES (import)
+    // ────────────────────────────────────────────────────────────────────────
+
+    // TWIN: A different rule reports the same code.
+    "import/no-commonjs": "off", // unicorn/prefer-module
+
+    // OPPOSITE: The rule asks for the opposite of a rule that is on.
+    "import/no-named-export": "off", // import/no-default-export
+    "import/prefer-default-export": "off", // import/no-default-export
+
+    // CORRECT CODE: The rule reports code that is correct in this project.
+    // Each name has its "export" at its declaration. A Schema and its type stay together.
+    "import/exports-last": "off",
+    "import/group-exports": "off",
+    // A program can import a Node module that Effect does not replace: node:os
+    // effecttsgo/node-builtin-import reports each Node module that Effect replaces.
+    "import/no-nodejs-modules": "off",
+    // A test imports the program from the folder above it: ../src/Hello.ts
+    "import/no-relative-parent-imports": "off",
+
+    // ────────────────────────────────────────────────────────────────────────
+    // PROMISES (promise)
+    // ────────────────────────────────────────────────────────────────────────
+
+    // EFFECT RULE: An Effect rule reports the same code and names the Effect API to use.
+    "promise/avoid-new": "off", // effecttsgo/new-promise
+
+    // CORRECT CODE: The rule reports code that is correct in this project.
+    // The rule takes a function with a parameter "error" for a Node callback: Effect.catch((error) => ...)
+    "promise/prefer-await-to-callbacks": "off",
+    // The rule takes Effect.catch(...) for the "catch" of a promise.
+    "promise/prefer-await-to-then": "off",
+
+    // ────────────────────────────────────────────────────────────────────────
+    // NODE API (node)
+    // ────────────────────────────────────────────────────────────────────────
+
+    // EFFECT RULE: An Effect rule reports the same code and names the Effect API to use.
+    "node/no-process-env": "off", // effecttsgo/process-env
+
+    // ────────────────────────────────────────────────────────────────────────
+    // OXLINT (oxc)
+    // ────────────────────────────────────────────────────────────────────────
+
+    // EFFECT RULE: An Effect rule reports the same code and names the Effect API to use.
+    "oxc/no-async-await": "off", // effecttsgo/async-function
+
+    // OPPOSITE: The rule asks for the opposite of a rule that is on.
+    "oxc/no-rest-spread-properties": "off", // eslint/prefer-object-spread
+
+    // OTHER PROJECT: The rule is for a different kind of project.
+    // The rule is for old runtimes. Bun has "?.".
+    "oxc/no-optional-chaining": "off"
   }
 }

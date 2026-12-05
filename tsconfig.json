@@ -43,6 +43,15 @@
         "name": "@effect/language-service",
         // Oxlint reports the Effect diagnostics. The editor does not repeat them.
         "diagnostics": false,
+        // One import form: import { Effect } from "effect".
+        "barrelImportPackages": ["effect"],
+        // A function that returns an effect is an Effect.fn with a span name.
+        "effectFn": ["span", "inferred-span", "suggested-span"],
+        // The key of a service and the tag of a class are the name of the class.
+        "keyPatterns": [
+          { "target": "service", "pattern": "identifier" },
+          { "target": "taggedClass", "pattern": "identifier" }
+        ],
         // Each unstable API that the program uses is on this list.
         "allowedUnstableApis": ["@effect/platform-bun/BunRuntime#runMain"]
       }
