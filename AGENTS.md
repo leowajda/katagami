@@ -1,8 +1,6 @@
 # Agent guide
 
-This project is an Effect program for Bun, from the Katagami template. `bun check` is the one gate: the work is complete only when it passes.
-
-The diagram is the map. Each `##` text gives a purpose or a rule. Each `%%` line gives the documentation of the tool that the next lines name.
+Effect program on Bun. `bun check` is the gate: the work is complete only when it exits 0.
 
 ```mermaid
 ---
@@ -13,57 +11,58 @@ config:
 treeView-beta
     %% Effect guide: node_modules/effect/AGENTS.md
     %% Effect examples: node_modules/effect/ai-docs/src/index.md
-    src/ :::highlight ## the program: Effect makes its data, its errors and its services
-        Hello.ts ## example: a service is a Context.Service class with a static layer
-        main.ts ## the only file that provides layers and calls runMain
+    src/ :::highlight ## the program
+        Hello.ts ## example service: Context.Service class, static layer
+        main.ts ## provides the layers, calls runMain
     %% Bun test runner: https://bun.com/docs/test
-    test/ ## each line and each function of a file that a test loads must run in a test
+    test/ ## 100% line and function coverage of each loaded file
         lib/
-            effect.ts ## it.effect (test clock, test console), it.live (real clock, real console), tester (the services of a layer, new for each test)
-            effect.test.ts ## the tests of the helper
-        Hello.test.ts ## example: a test of a service with its layer
+            effect.ts ## it.effect (TestClock, TestConsole), it.live (real services), tester(layer) (new layer for each test)
+            effect.test.ts ## tests of the helper
+        Hello.test.ts ## example test of a service
     %% GitHub Actions: https://docs.github.com/actions
     %% Dependabot: https://docs.github.com/code-security/dependabot
-    .github/ ## CI runs bun ci, bun audit and bun check; Dependabot proposes updates
+    .github/ ## CI: bun ci, bun audit, bun check; Dependabot updates
     .gitignore
     %% Oxlint configuration: https://oxc.rs/docs/guide/usage/linter/config.html
     %% Oxlint rules: https://oxc.rs/docs/guide/usage/linter/rules.html
     %% Effect rules: https://github.com/Effect-TS/tsgo/tree/main/docs/rules
-    .oxlintrc.json ## the rules: each category is on, and each line is an exception, in the block of its family
+    .oxlintrc.json ## each category on; each entry is an exception, its reason in the comment above
     AGENTS.md
-    LICENSE.md ## the GNU Affero General Public License, version 3
-    bun.lock ## the exact version of each package
+    LICENSE.md ## AGPL-3.0
+    README.md ## commands
+    bun.lock ## exact versions
     %% Bun configuration: https://bun.com/docs/runtime/bunfig
     %% bun fmt: https://bun.com/docs/format
-    bunfig.toml ## exact versions, isolated linker, no install at run time, random test order, full coverage, format options
+    bunfig.toml ## exact installs, isolated linker, no auto-install, random test order, coverage threshold, format options
     %% knip: https://knip.dev/reference/configuration
-    knip.jsonc ## dead code: each file, each export and each package must have a use
-    package.json ## bun check runs the format check, the type check, Oxlint, knip and the tests; prepare adds the Effect rules to Oxlint after each install
+    knip.jsonc ## each file, export and package must have a use
+    package.json ## check: bun fmt --check, bun check --no-script, oxlint, knip, bun test; prepare: patches Oxlint with the Effect rules
     %% TypeScript options: https://www.typescriptlang.org/tsconfig/
     %% Options of the Effect rules: https://github.com/Effect-TS/tsgo#plugin-options
-    tsconfig.json ## strict types, and the options of the Effect rules
+    tsconfig.json ## strict types; options of the Effect rules
 ```
 
-## How to work
+## Workflow
 
-1. Read `node_modules/effect/AGENTS.md` before you write Effect code. When that guide and a rule disagree, the rule wins.
-2. Write the code and its test. Run `bun run fix`, then `bun check`.
-3. Read each report. It names the rule, and an Effect rule also names the API to use. Change the code.
-4. Do not switch a rule off, do not weaken an option, and do not add a comment that switches a rule off. A message can propose such a comment: do not add it. The list of unstable APIs is the one list that you can extend (see below).
-5. Stop and ask when a rule blocks correct code. An exception is a decision of a person.
+1. Run `bun install` first. Its `prepare` script patches Oxlint with the Effect rules; without it, Oxlint runs with no Effect rules and reports no error.
+2. Read `node_modules/effect/AGENTS.md` before you write Effect code. A rule wins over that guide.
+3. Write the code and its test. Give each new file in `src/` a test file in `test/`: coverage counts only the files that a test loads.
+4. Run `bun run fix` until it changes nothing, then `bun check`. `bun run fix` exits 0 also when reports stay.
+5. Fix each report in the code. Do not switch a rule off, weaken an option or add a disable comment, also when a message proposes one. Stop and ask when a rule blocks correct code.
 
-## The forms that the rules expect
+## Forms
 
-- **Imports.** Import from `"effect"` in one form: `import { Effect } from "effect"`. Put each `import type` on its own line.
-- **Functions.** Write a function that returns an effect as `Effect.fn("name")(function* () { ... })`.
-- **Return types.** Write the return type of each function. No rule checks the generator of an `Effect.fn`, so give it the type `Effect.fn.Return<A, E, R>` yourself.
-- **Comments.** Do not write a comment in the code. The code is the source of truth: put the meaning into a name.
-- **Data.** Describe each value that enters or leaves the program with a Schema. Give each identifier a brand.
-- **Errors.** Write an error as a `Schema.TaggedError` class. Do not use `throw`. Do not write a class that extends `Error`.
-- **Absence.** Use `Option` for a value that can be absent. Do not use `null` or `undefined`.
-- **Services.** Write a service as a `Context.Service` class. Its key is the name of the class, and its layer is a static property.
-- **Entry.** Provide layers and run the program only in `src/main.ts`.
-- **Platform.** Get the platform through Effect: `Effect.log` or `Console`, `Clock` or `DateTime`, `Config`, `HttpClient`, `FileSystem`. Do not use `console`, `Date`, `process.env`, `fetch`, `node:fs`, `async` or `Promise`.
-- **Bun.** Use Bun as the runtime and as the tool: `bun test`, `bun check`, `bun fmt`, `bun install`. Reach a Bun API through `@effect/platform-bun`.
-- **Tests.** Write a test of an effect with `it.effect` from `test/lib/effect.ts`. When the effect needs services, make a tester for them: `const it = tester(layer)`. When a file has two testers, give each a name of its own.
-- **Unstable API.** The list `allowedUnstableApis` in `tsconfig.json` is the record of each unstable API of Effect that the program uses. Add one entry for each API, and tell the person.
+- **Imports:** `import { Effect } from "effect"`. Each `import type` on its own line.
+- **Functions:** `Effect.fn("name")(function* (): Effect.fn.Return<A, E, R> { ... })`. No rule checks the return type of the generator: write it.
+- **Return types:** on each function.
+- **Comments:** none in code. The name carries the meaning.
+- **Data:** a Schema for each value that enters or leaves the program, a brand for each identifier. No rule checks this.
+- **Errors:** a `Schema.TaggedError` class. No `throw`, no class that extends `Error`.
+- **Absence:** `Option`. No `null`, no `undefined`.
+- **Services:** a `Context.Service` class. Key: the class name. Layer: a static property.
+- **Entry:** layers are provided and the program runs only in `src/main.ts`.
+- **Platform:** `Effect.log` or `Console`, `Clock` or `DateTime`, `Config`, `HttpClient`, `FileSystem`. No `console`, `Date`, `process.env`, `fetch`, `node:fs`, `async`, `Promise`.
+- **Bun:** `bun test`, `bun check`, `bun fmt`, `bun add`. Bun APIs only through `@effect/platform-bun`.
+- **Tests:** `it.effect` from `test/lib/effect.ts`. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
+- **Unstable API:** `allowedUnstableApis` in `tsconfig.json` lists each unstable Effect API in use. Add one entry for each API, and tell the person.
