@@ -8,4 +8,4 @@ An [Effect](https://effect.website) program for [Bun](https://bun.com), made fro
 | `bun check`   | Checks the format, the types, the rules and the dead code, then runs the tests |
 | `bun run fix` | Applies the safe fixes of Oxlint, then formats                                 |
 
-`AGENTS.md` describes the structure and the rules of the code. The [Katagami README](https://github.com/leowajda/katagami#rules) gives the reason for each rule exception.
+`AGENTS.md` describes the structure and the rules of the code. `.oxlintrc.json` gives the reason for each rule exception.

@@ -29,7 +29,7 @@ treeView-beta
     %% Oxlint configuration: https://oxc.rs/docs/guide/usage/linter/config.html
     %% Oxlint rules: https://oxc.rs/docs/guide/usage/linter/rules.html
     %% Effect rules: https://github.com/Effect-TS/tsgo/tree/main/docs/rules
-    .oxlintrc.json ## the rules: each category is on, and each line is an exception, in the block of its family
+    .oxlintrc.json ## the rules: each category is on; each line is an exception, with its reason in the comment above it
     AGENTS.md
     LICENSE.md ## the GNU Affero General Public License, version 3
     README.md ## the commands for people
