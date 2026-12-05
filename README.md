@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="art/genesis-white.svg">
+  <img alt="型紙 Katagami" src="art/genesis-dark.svg">
+</picture>
+
 # Katagami
 
 Katagami (型紙) are Japanese paper stencils. A dyer cuts a pattern into the paper one time and then prints it on many lengths of cloth.
