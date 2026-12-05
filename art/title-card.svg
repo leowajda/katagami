@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640"><defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.1"/></feComponentTransfer></filter></defs><rect width="1280" height="640" fill="#000"/>
+<text x="70" y="128" font-family="Shippori Mincho B1" font-weight="800" font-size="64" fill="#efefef">第壱號</text>
+<text x="56" y="358" font-family="Shippori Mincho B1" font-weight="800" font-size="236" fill="#efefef">型</text>
+<text x="56" y="590" font-family="Shippori Mincho B1" font-weight="800" font-size="236" fill="#efefef" letter-spacing="-10">紙<tspan font-size="150" dx="-20">、</tspan></text>
+<line x1="560" y1="70" x2="560" y2="580" stroke="#efefef" stroke-width="3"/>
+<g transform="translate(616 196) scale(1 1.5)"><text font-family="Liberation Serif" font-weight="700" font-size="104" letter-spacing="-5" fill="#efefef">KATAGAMI</text></g>
+<text x="620" y="300" font-family="Shippori Mincho B1" font-weight="800" font-size="58" fill="#efefef">型を一度切り、</text>
+<text x="620" y="380" font-family="Shippori Mincho B1" font-weight="800" font-size="58" fill="#efefef">幾度も刷る。</text>
+<rect width="1280" height="640" filter="url(#grain)"/></svg>
