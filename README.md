@@ -27,6 +27,23 @@ This repository is such a stencil for software. It is a template for a program t
 5. **Native Bun.** Where Bun has the command, the template uses it.
 6. **A gap is a gap.** When no maintained tool does a check, the template does not imitate that check. The gap goes on the list at the end of this page.
 
+## The tools
+
+| Concern  | Owner         | Files                                                    |
+| -------- | ------------- | -------------------------------------------------------- |
+| Packages | `bun install` | `package.json`, `bun.lock`, `[install]` in `bunfig.toml` |
+
+## Decisions
+
+Each decision has its reason, so that a later reader can judge it again.
+
+### Packages
+
+- **Each version is exact, and `bun.lock` is in the repository.** Two installs give the same packages. An update is a visible change that the checks can test.
+- **The linker is "isolated".** A file can import only a package that `package.json` names. A package that arrives as the dependency of a different package is not visible.
+- **Bun does not install at run time.** An import of a package that is absent is an error.
+- **`packageManager` names the Bun version.** The version of the tool that does most of the work is on record with the versions of the packages.
+
 ## Licence
 
 [GNU Affero General Public License, version 3](LICENSE.md).

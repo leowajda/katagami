@@ -1,0 +1,7 @@
+[install]
+# Each version in package.json is exact: two installs give the same packages.
+exact = true
+# A file can import only a package that package.json names.
+linker = "isolated"
+# A package that is absent is an error. Bun does not download it at run time.
+auto = "disable"
