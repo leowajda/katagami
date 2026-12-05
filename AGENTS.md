@@ -32,6 +32,7 @@ treeView-beta
     .oxlintrc.json ## the rules: each category is on, and each line is an exception, in the block of its family
     AGENTS.md
     LICENSE.md ## the GNU Affero General Public License, version 3
+    README.md ## the commands for people
     bun.lock ## the exact version of each package
     %% Bun configuration: https://bun.com/docs/runtime/bunfig
     %% bun fmt: https://bun.com/docs/format
