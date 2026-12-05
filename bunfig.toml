@@ -23,6 +23,5 @@ semi = false
 trailingComma = "none"
 # The formatter owns the order of the imports.
 sortImports = true
-# A licence text stays as its authors wrote it. A new project has no
-# LICENSE.md until its owner adds one.
+# A licence text stays as its authors wrote it.
 ignorePatterns = ["LICENSE.md"]

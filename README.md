@@ -204,7 +204,8 @@ Each decision has its reason, so that a later reader can judge it again.
 
 - **The repository is the template.** There is no build step and no generator between this repository and a new project.
 - **`bun create` is the one way in.** It reads the default branch of the repository on GitHub.
-- **Some files stay in the template.** A new project does not get `README.md`, `LICENSE.md`, `.gitattributes`, `.github/workflows/template.yml` and `CLAUDE.md`. They describe the template, and `.gitattributes` keeps them out of the copy from GitHub. A copy from a local folder gets each file that is not a link.
+- **Some files stay in the template.** A new project does not get `README.md`, `.gitattributes`, `.github/workflows/template.yml` and `CLAUDE.md`. They describe the template, and `.gitattributes` keeps them out of the copy from GitHub. A copy from a local folder gets each file that is not a link.
+- **A new project gets `LICENSE.md`.** It has the licence of the template: the GNU Affero General Public License, version 3.
 - **The `bun-create` block names the first command, `bun check`.** Bun removes the block from the new project.
 - **No name in a file depends on the project.** The key of a service is the name of its class, so a project with a new name passes from the first minute.
 

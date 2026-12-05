@@ -31,6 +31,7 @@ treeView-beta
     %% Effect rules: https://github.com/Effect-TS/tsgo/tree/main/docs/rules
     .oxlintrc.json ## the rules: each category is on, and each line is an exception with its reason, in the block of its family
     AGENTS.md
+    LICENSE.md ## the GNU Affero General Public License, version 3
     bun.lock ## the exact version of each package
     %% Bun configuration: https://bun.com/docs/runtime/bunfig
     %% bun fmt: https://bun.com/docs/format

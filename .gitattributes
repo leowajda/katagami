@@ -2,7 +2,6 @@
 # They describe the template, not the project.
 /.gitattributes export-ignore
 /.github/workflows/template.yml export-ignore
-/LICENSE.md export-ignore
 /README.md export-ignore
 # CLAUDE.md is a link to AGENTS.md, and "bun create" does not copy a link.
 # No project gets it, also not from GitHub.
