@@ -1,5 +1,6 @@
 import * as BunRuntime from "@effect/platform-bun/BunRuntime"
 import { Effect } from "effect"
+
 import { Hello } from "./Hello.ts"
 
 const program = Effect.gen(function* () {

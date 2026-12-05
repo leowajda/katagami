@@ -33,7 +33,10 @@ This repository is such a stencil for software. It is a template for a program t
 | -------- | -------------------------------------------------- | -------------------------------------------------------- |
 | Program  | Effect on the Bun runtime                          | `src/`                                                   |
 | Packages | `bun install`                                      | `package.json`, `bun.lock`, `[install]` in `bunfig.toml` |
+| Format   | `bun fmt`                                          | `[fmt]` in `bunfig.toml`                                 |
 | Types    | `bun check`, the type check of TypeScript 7 in Bun | `tsconfig.json`                                          |
+
+`bun check` is the one gate. It is a script in `package.json` with the name of Bun's own command, so a person and an agent use one name. It runs these checks in sequence: format and types.
 
 ## Decisions
 
@@ -50,6 +53,12 @@ Each decision has its reason, so that a later reader can judge it again.
 - **The linker is "isolated".** A file can import only a package that `package.json` names. A package that arrives as the dependency of a different package is not visible.
 - **Bun does not install at run time.** An import of a package that is absent is an error.
 - **`packageManager` names the Bun version.** The version of the tool that does most of the work is on record with the versions of the packages.
+
+### Format
+
+- **The format is the one of the Effect code base:** 120 columns, no semicolons, no trailing commas. The examples of the Effect team and the code of the project look the same. Each other option is Bun's default.
+- **The formatter sorts the imports.** An order that a tool writes is not a subject for a rule or for a review.
+- **The formatter does not change a licence text.** It stays as its authors wrote it.
 
 ### Types
 

@@ -5,3 +5,15 @@ exact = true
 linker = "isolated"
 # A package that is absent is an error. Bun does not download it at run time.
 auto = "disable"
+
+[fmt]
+# The format of the Effect code base. The examples of the Effect team and the
+# code of this project look the same.
+printWidth = 120
+semi = false
+trailingComma = "none"
+# The formatter owns the order of the imports.
+sortImports = true
+# A licence text stays as its authors wrote it. A new project has no
+# LICENSE.md until its owner adds one.
+ignorePatterns = ["LICENSE.md"]
