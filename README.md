@@ -29,16 +29,17 @@ This repository is such a stencil for software. It is a template for a program t
 
 ## The tools
 
-| Concern  | Owner                                                         | Files                                                    |
-| -------- | ------------------------------------------------------------- | -------------------------------------------------------- |
-| Program  | Effect on the Bun runtime                                     | `src/`                                                   |
-| Packages | `bun install`                                                 | `package.json`, `bun.lock`, `[install]` in `bunfig.toml` |
-| Format   | `bun fmt`                                                     | `[fmt]` in `bunfig.toml`                                 |
-| Types    | `bun check`, the type check of TypeScript 7 in Bun            | `tsconfig.json`                                          |
-| Rules    | Oxlint, with the rules of the Effect team from `@effect/tsgo` | `.oxlintrc.json`, `plugins` in `tsconfig.json`           |
-| Tests    | `bun test`, with a small helper for effects                   | `test/`, `[test]` in `bunfig.toml`                       |
+| Concern   | Owner                                                         | Files                                                    |
+| --------- | ------------------------------------------------------------- | -------------------------------------------------------- |
+| Program   | Effect on the Bun runtime                                     | `src/`                                                   |
+| Packages  | `bun install`                                                 | `package.json`, `bun.lock`, `[install]` in `bunfig.toml` |
+| Format    | `bun fmt`                                                     | `[fmt]` in `bunfig.toml`                                 |
+| Types     | `bun check`, the type check of TypeScript 7 in Bun            | `tsconfig.json`                                          |
+| Rules     | Oxlint, with the rules of the Effect team from `@effect/tsgo` | `.oxlintrc.json`, `plugins` in `tsconfig.json`           |
+| Dead code | knip                                                          | `knip.jsonc`                                             |
+| Tests     | `bun test`, with a small helper for effects                   | `test/`, `[test]` in `bunfig.toml`                       |
 
-`bun check` is the one gate. It is a script in `package.json` with the name of Bun's own command, so a person and an agent use one name. It runs these checks in sequence: format, types, rules and tests.
+`bun check` is the one gate. It is a script in `package.json` with the name of Bun's own command, so a person and an agent use one name. It runs these checks in sequence: format, types, rules, dead code and tests.
 
 ## The rules
 
@@ -160,6 +161,12 @@ Each decision has its reason, so that a later reader can judge it again.
 - **One tool reports a problem.** The type check of Bun does not run the Effect rules, and the option `diagnostics: false` switches them off in the editor.
 - **There are no warnings.** A rule is on or off. A report stops `bun check`.
 - **`bun run fix` repairs what a tool can repair.** It applies the safe fixes of Oxlint and then formats. It does not fail when a report stays: `bun check` is the judge.
+
+### Dead code
+
+- **knip reports a file, an export or a package that nothing uses.** Agents add code fast. A tool must find what stays behind.
+- **knip runs with its defaults.** It finds the entry file from the `start` script and finds the tests itself.
+- **The three options of knip are in `knip.jsonc`, each with its reason.** `package.json` cannot hold a comment, and a new project does not get this page. A file with comments keeps the reasons in the project.
 
 ### Tests
 
