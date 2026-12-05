@@ -29,10 +29,11 @@ This repository is such a stencil for software. It is a template for a program t
 
 ## The tools
 
-| Concern  | Owner                     | Files                                                    |
-| -------- | ------------------------- | -------------------------------------------------------- |
-| Program  | Effect on the Bun runtime | `src/`                                                   |
-| Packages | `bun install`             | `package.json`, `bun.lock`, `[install]` in `bunfig.toml` |
+| Concern  | Owner                                              | Files                                                    |
+| -------- | -------------------------------------------------- | -------------------------------------------------------- |
+| Program  | Effect on the Bun runtime                          | `src/`                                                   |
+| Packages | `bun install`                                      | `package.json`, `bun.lock`, `[install]` in `bunfig.toml` |
+| Types    | `bun check`, the type check of TypeScript 7 in Bun | `tsconfig.json`                                          |
 
 ## Decisions
 
@@ -49,6 +50,14 @@ Each decision has its reason, so that a later reader can judge it again.
 - **The linker is "isolated".** A file can import only a package that `package.json` names. A package that arrives as the dependency of a different package is not visible.
 - **Bun does not install at run time.** An import of a package that is absent is an error.
 - **`packageManager` names the Bun version.** The version of the tool that does most of the work is on record with the versions of the packages.
+
+### Types
+
+- **The file starts as the one that `bun init` writes.** Each group of options now has a sentence with its reason.
+- **Three options are new.** `erasableSyntaxOnly` and `noUncheckedSideEffectImports` fit the way Bun runs a file. `exactOptionalPropertyTypes` is a strict option that `bun init` does not write.
+- **One option changes.** `bun init` writes `noPropertyAccessFromIndexSignature` as off. Here it is on.
+- **`jsx` and `allowJs` are gone.** The program has no UI and no JavaScript file.
+- **The types of Bun stay on, also in `src`.** The types of Effect name platform types such as `AbortSignal` and `ReadableStream`. Without `@types/bun`, each of them becomes `any` and the compiler gives no error. A file with fewer types gets a weaker check, not a stricter one.
 
 ## Licence
 
