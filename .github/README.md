@@ -1,3 +1,9 @@
+[![ci](https://github.com/leowajda/katagami/actions/workflows/ci.yml/badge.svg)](https://github.com/leowajda/katagami/actions/workflows/ci.yml)
+[![template](https://github.com/leowajda/katagami/actions/workflows/template.yml/badge.svg)](https://github.com/leowajda/katagami/actions/workflows/template.yml)
+[![effect](https://img.shields.io/github/package-json/dependency-version/leowajda/katagami/effect)](https://effect.website)
+[![runtime](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fleowajda%2Fkatagami%2Fmaster%2Fpackage.json&query=%24.packageManager&label=runtime)](https://bun.com)
+[![license](https://img.shields.io/github/license/leowajda/katagami)](../LICENSE.md)
+
 # Katagami
 
 <picture>
