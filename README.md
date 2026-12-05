@@ -45,57 +45,68 @@ Oxlint runs eight families of rules. Each [category](https://oxc.rs/docs/guide/u
 | `node`       | [eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n)                                 | 10 of 11   |
 | `oxc`        | [Oxlint's own rules](https://oxc.rs/docs/guide/usage/linter/rules.html)                                | 24 of 27   |
 
-In total, 621 of 670 rules are on, with Oxlint 1.96.0 and `@effect/tsgo` 0.74.4. `.oxlintrc.json` has only the exceptions: the 49 rules below, and 13 rules with an option.
+In total, 621 of 670 rules are on, with Oxlint 1.96.0 and `@effect/tsgo` 0.74.4. `.oxlintrc.json` has only the exceptions: the 49 rules in the two tables below, and 13 rules with an option. Each rule name in the tables is a link to the description of the rule.
 
-### Rules that are off
+### Off because of a different rule
 
-| Rule                                                                                    | Why                                                                              |
-| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `effecttsgo/api-stability-leak`, `effecttsgo/missing-pipeable-signature`                | They check the public API of a library.                                          |
-| `effecttsgo/prefer-schema-over-json`                                                    | `effecttsgo/global-json` replaces it.                                            |
-| `typescript/explicit-function-return-type`, `typescript/explicit-module-boundary-types` | The compiler infers the types of an effect. A written type repeats them.         |
-| `typescript/no-empty-interface`                                                         | `typescript/no-empty-object-type` replaces it.                                   |
-| `typescript/no-var-requires`                                                            | `typescript/no-require-imports` reports the same code.                           |
-| `typescript/non-nullable-type-assertion-style`                                          | It asks for `!`, and `typescript/no-non-null-assertion` bans `!`.                |
-| `typescript/prefer-readonly-parameter-types`                                            | It reports each parameter that is an effect.                                     |
-| `typescript/promise-function-async`                                                     | It asks for `async`, and `effecttsgo/async-function` bans `async`.               |
-| `typescript/require-await`                                                              | `effecttsgo/async-function` bans each `async` function.                          |
-| `eslint/arrow-body-style`                                                               | `effecttsgo/unnecessary-arrow-block` reports the same code.                      |
-| `eslint/capitalized-comments`                                                           | `eslint/no-warning-comments` bans each comment.                                  |
-| `eslint/max-classes-per-file`                                                           | A module has a service or a Schema class together with its error classes.        |
-| `eslint/no-console`                                                                     | `effecttsgo/global-console` reports the same code.                               |
-| `eslint/no-duplicate-imports`                                                           | `import/consistent-type-specifier-style` asks for `import type` on its own line. |
-| `eslint/no-magic-numbers`                                                               | A number is the argument of a function that names it: `Duration.seconds(30)`.    |
-| `eslint/no-negated-condition`                                                           | `unicorn/no-negated-condition` reports the same code.                            |
-| `eslint/no-redeclare`                                                                   | A Schema and its type have one name.                                             |
-| `eslint/no-ternary`                                                                     | It bans the ternary, and `unicorn/prefer-ternary` asks for it.                   |
-| `eslint/no-throw-literal`                                                               | `typescript/only-throw-error` reports the same code.                             |
-| `eslint/prefer-promise-reject-errors`                                                   | `typescript/prefer-promise-reject-errors` reports the same code.                 |
-| `eslint/require-await`                                                                  | `effecttsgo/async-function` bans each `async` function.                          |
-| `eslint/sort-imports`                                                                   | `bun fmt` sorts the imports.                                                     |
-| `eslint/sort-keys`                                                                      | The fields of a Schema have the order of the encoded value.                      |
-| `unicorn/custom-error-definition`                                                       | `effecttsgo/extends-native-error` bans a class that extends `Error`.             |
-| `unicorn/max-nested-calls`                                                              | A Schema has calls inside calls: `Schema.Array(Schema.Option(...))`.             |
-| `unicorn/no-anonymous-default-export`                                                   | `import/no-default-export` bans each default export.                             |
-| `unicorn/no-array-for-each`                                                             | `effecttsgo/prefer-effect-array` reports the same code.                          |
-| `unicorn/no-array-method-this-argument`                                                 | It takes the function in `Array.map(users, format)` for a `this` argument.       |
-| `unicorn/no-array-reduce`                                                               | It reports the `Array.reduce` of Effect.                                         |
-| `unicorn/no-nested-ternary`                                                             | `eslint/no-nested-ternary` reports the same code.                                |
-| `unicorn/number-literal-case`                                                           | `bun fmt` owns the case of a number.                                             |
-| `unicorn/prefer-top-level-await`                                                        | It asks for `await` at the top of a file, and `node/no-top-level-await` bans it. |
-| `unicorn/throw-new-error`                                                               | It takes a class that extends `Schema.TaggedError` for an error with no `new`.   |
-| `import/exports-last`, `import/group-exports`                                           | Each name has its `export` at its declaration.                                   |
-| `import/no-commonjs`                                                                    | `unicorn/prefer-module` reports the same code.                                   |
-| `import/no-named-export`, `import/no-nodejs-modules`                                    | `effecttsgo/node-builtin-import` reports each Node module that Effect replaces.  |
-| `import/no-relative-parent-imports`                                                     | A test imports the program from `../src`.                                        |
-| `import/prefer-default-export`                                                          | They ask for a default export, and `import/no-default-export` bans it.           |
-| `promise/avoid-new`                                                                     | `effecttsgo/new-promise` reports the same code.                                  |
-| `promise/prefer-await-to-callbacks`                                                     | It takes `Effect.catch((error) => ...)` for a Node callback.                     |
-| `promise/prefer-await-to-then`                                                          | It takes `Effect.catch(...)` for the `catch` of a promise.                       |
-| `node/no-process-env`                                                                   | `effecttsgo/process-env` reports the same code.                                  |
-| `oxc/no-async-await`                                                                    | `effecttsgo/async-function` bans each `async` function.                          |
-| `oxc/no-optional-chaining`                                                              | It is for old runtimes. Bun has `?.`.                                            |
-| `oxc/no-rest-spread-properties`                                                         | It bans the spread, and `eslint/prefer-object-spread` asks for it.               |
+A rule that is on, or the formatter, reports the same code or asks for the opposite.
+
+| Off                                              | On                                          | What the rule that is on does                               |
+| ------------------------------------------------ | ------------------------------------------- | ----------------------------------------------------------- |
+| [`effecttsgo/prefer-schema-over-json`]           | [`effecttsgo/global-json`]                  | Replaces it.                                                |
+| [`typescript/no-empty-interface`]                | [`typescript/no-empty-object-type`]         | Replaces it.                                                |
+| [`typescript/no-var-requires`]                   | [`typescript/no-require-imports`]           | Reports the same code.                                      |
+| [`typescript/non-nullable-type-assertion-style`] | [`typescript/no-non-null-assertion`]        | Bans the `!` that it asks for.                              |
+| [`typescript/promise-function-async`]            | [`effecttsgo/async-function`]               | Bans the `async` that it asks for.                          |
+| [`typescript/require-await`]                     | [`effecttsgo/async-function`]               | Reports each `async` function.                              |
+| [`eslint/arrow-body-style`]                      | [`effecttsgo/unnecessary-arrow-block`]      | Reports the same code.                                      |
+| [`eslint/capitalized-comments`]                  | [`eslint/no-warning-comments`]              | Reports each comment.                                       |
+| [`eslint/no-console`]                            | [`effecttsgo/global-console`]               | Reports the same code.                                      |
+| [`eslint/no-duplicate-imports`]                  | [`import/consistent-type-specifier-style`]  | Asks for the second line, with `import type`, that it bans. |
+| [`eslint/no-negated-condition`]                  | [`unicorn/no-negated-condition`]            | Reports the same code.                                      |
+| [`eslint/no-ternary`]                            | [`unicorn/prefer-ternary`]                  | Asks for the ternary that it bans.                          |
+| [`eslint/no-throw-literal`]                      | [`typescript/only-throw-error`]             | Reports the same code.                                      |
+| [`eslint/prefer-promise-reject-errors`]          | [`typescript/prefer-promise-reject-errors`] | Reports the same code.                                      |
+| [`eslint/require-await`]                         | [`effecttsgo/async-function`]               | Reports each `async` function.                              |
+| [`eslint/sort-imports`]                          | `bun fmt`                                   | Sorts the imports.                                          |
+| [`unicorn/custom-error-definition`]              | [`effecttsgo/extends-native-error`]         | Reports each class that extends `Error`.                    |
+| [`unicorn/no-anonymous-default-export`]          | [`import/no-default-export`]                | Reports each default export.                                |
+| [`unicorn/no-array-for-each`]                    | [`effecttsgo/prefer-effect-array`]          | Reports the same code.                                      |
+| [`unicorn/no-nested-ternary`]                    | [`eslint/no-nested-ternary`]                | Reports the same code.                                      |
+| [`unicorn/number-literal-case`]                  | `bun fmt`                                   | Owns the case of a number.                                  |
+| [`unicorn/prefer-top-level-await`]               | [`node/no-top-level-await`]                 | Bans the `await` that it asks for.                          |
+| [`import/no-commonjs`]                           | [`unicorn/prefer-module`]                   | Reports the same code.                                      |
+| [`import/no-named-export`]                       | [`import/no-default-export`]                | Bans the default export that it asks for.                   |
+| [`import/prefer-default-export`]                 | [`import/no-default-export`]                | Bans the default export that it asks for.                   |
+| [`promise/avoid-new`]                            | [`effecttsgo/new-promise`]                  | Reports the same code.                                      |
+| [`node/no-process-env`]                          | [`effecttsgo/process-env`]                  | Reports the same code.                                      |
+| [`oxc/no-async-await`]                           | [`effecttsgo/async-function`]               | Reports each `async` function.                              |
+| [`oxc/no-rest-spread-properties`]                | [`eslint/prefer-object-spread`]             | Asks for the spread that it bans.                           |
+
+### Off by choice
+
+The rule reports code that the template accepts.
+
+| Rule                                                                                        | Why                                                                                                                     |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| [`effecttsgo/api-stability-leak`]                                                           | It is for the makers of a library: it compares the `@stability` tags of the exports.                                    |
+| [`effecttsgo/missing-pipeable-signature`]                                                   | It asks for a second, pipeable signature on each exported function, as the Effect library has.                          |
+| [`typescript/explicit-function-return-type`], [`typescript/explicit-module-boundary-types`] | The compiler infers the types of an effect. A written type repeats them.                                                |
+| [`typescript/prefer-readonly-parameter-types`]                                              | It reports each parameter with a type of Effect, such as `Effect`, `Layer` or `Option`.                                 |
+| [`eslint/max-classes-per-file`]                                                             | A module has a service or a Schema class together with its error classes.                                               |
+| [`eslint/no-magic-numbers`]                                                                 | A number is the argument of a function that names it: `Duration.seconds(30)`.                                           |
+| [`eslint/no-redeclare`]                                                                     | A Schema and its type have one name.                                                                                    |
+| [`eslint/sort-keys`]                                                                        | The fields of a Schema have the order of the encoded value.                                                             |
+| [`unicorn/max-nested-calls`]                                                                | A Schema has calls inside calls: `Schema.Array(Schema.Option(...))`.                                                    |
+| [`unicorn/no-array-method-this-argument`]                                                   | It takes the function in `Array.map(users, format)` for a `this` argument.                                              |
+| [`unicorn/no-array-reduce`]                                                                 | It reports the `Array.reduce` of Effect.                                                                                |
+| [`unicorn/throw-new-error`]                                                                 | It takes a class that extends `Schema.TaggedError` for an error with no `new`.                                          |
+| [`import/exports-last`], [`import/group-exports`]                                           | Each name has its `export` at its declaration.                                                                          |
+| [`import/no-nodejs-modules`]                                                                | A program can import a Node module that Effect does not replace. [`effecttsgo/node-builtin-import`] reports the others. |
+| [`import/no-relative-parent-imports`]                                                       | A test imports the program from `../src`.                                                                               |
+| [`promise/prefer-await-to-callbacks`]                                                       | It takes `Effect.catch((error) => ...)` for a Node callback.                                                            |
+| [`promise/prefer-await-to-then`]                                                            | It takes `Effect.catch(...)` for the `catch` of a promise.                                                              |
+| [`oxc/no-optional-chaining`]                                                                | It is for old runtimes. Bun has `?.`.                                                                                   |
 
 ## Tests
 
@@ -118,20 +129,94 @@ it.effect("writes the greeting to the console", () =>
 
 ## Decisions
 
-Agents write most of the code in a project from this template. A check that fails tells an agent what to correct, so a strict check costs little. Thus each tool runs at its strictest setting. This includes `restriction`, a category that the makers of Oxlint advise against as a whole. A ban that does not fit becomes an exception with its reason. A rule that a new version of Oxlint adds is on from its first day.
+Agents write most of the code today. The quality of their work is much better in a playground with strict rules, because a check that fails tells an agent what to correct. Katagami is such a playground. Thus each tool runs at its strictest setting. This includes `restriction`, a category that the makers of Oxlint advise against as a whole. A rule that a new version of Oxlint adds is on from its first day.
 
-Each check comes from a tool that other people maintain. The template has no rules of its own, no generator and no framework. One tool owns one job: Oxlint reports the Effect diagnostics, so the editor and the type check do not repeat them. Where Bun has a command, the template uses it.
+The template is an opinionated answer to this problem: it relies on Effect. Schema models the data, and the effect system models the business problem, with each error and each dependency of a step in its type. Thus Effect comes first. When a general rule reports correct Effect code, the rule goes off. When a general rule and an Effect rule report the same code, the Effect rule stays, because its message names the Effect API to use. A rule goes off only after a run on a small piece of code shows the conflict.
 
-Effect comes first. When a general rule reports correct Effect code, the rule goes off. When a general rule and an Effect rule report the same code, the Effect rule stays, because its message names the Effect API to use. A rule goes off only after a run on a small piece of code shows the conflict. The format is the one of the Effect code base.
+Each check comes from a tool that other people maintain. The template has no rules of its own, no generator and no framework. One tool owns one job: Oxlint reports the Effect diagnostics, so the editor and the type check do not repeat them. Where Bun has a command, the template uses it. The format is the one of the Effect code base.
 
-The code has no comments: it is the source of truth, so a name must say what a comment would say. Oxlint has no rule for this, so `eslint/no-warning-comments` has an empty term and reports each comment. A configuration file keeps a short comment where an option needs a reason.
+The code says what it does. The code has no comments: it is the source of truth, so a name must say what a comment would say. Oxlint has no rule for this, so `eslint/no-warning-comments` has an empty term and reports each comment. A configuration file keeps a short comment where an option needs a reason.
 
 ## Gaps
 
 The template does not do these checks.
 
+- **Data with no Schema.** No rule reports a plain `interface` for the data of the program. The rules close only the shortcuts: a cast, `any` and `JSON.parse`.
 - **Syntax bans.** Oxlint has no rule that bans a `class` outside Effect, a `throw` or a loop.
 - **Disable comments.** A comment that switches off `eslint/no-warning-comments` gets no report.
 - **A test that does not run its effect.** The Effect rule for this problem knows only vitest.
 - **A file that no test loads.** The coverage of Bun does not count it.
 - **Folder zones.** `eslint/no-restricted-imports` can ban an import path for a group of files. Each program has its own zones, so the template sets none.
+
+[`effecttsgo/api-stability-leak`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/api-stability-leak.md
+[`effecttsgo/async-function`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/async-function.md
+[`effecttsgo/extends-native-error`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/extends-native-error.md
+[`effecttsgo/global-console`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/global-console.md
+[`effecttsgo/global-json`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/global-json.md
+[`effecttsgo/missing-pipeable-signature`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/missing-pipeable-signature.md
+[`effecttsgo/new-promise`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/new-promise.md
+[`effecttsgo/node-builtin-import`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/node-builtin-import.md
+[`effecttsgo/prefer-effect-array`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/prefer-effect-array.md
+[`effecttsgo/prefer-schema-over-json`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/prefer-schema-over-json.md
+[`effecttsgo/process-env`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/process-env.md
+[`effecttsgo/unnecessary-arrow-block`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/unnecessary-arrow-block.md
+[`typescript/explicit-function-return-type`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-function-return-type.html
+[`typescript/explicit-module-boundary-types`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-module-boundary-types.html
+[`typescript/no-empty-interface`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-empty-interface.html
+[`typescript/no-empty-object-type`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-empty-object-type.html
+[`typescript/no-non-null-assertion`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-non-null-assertion.html
+[`typescript/no-require-imports`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-require-imports.html
+[`typescript/no-var-requires`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-var-requires.html
+[`typescript/non-nullable-type-assertion-style`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/non-nullable-type-assertion-style.html
+[`typescript/only-throw-error`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/only-throw-error.html
+[`typescript/prefer-promise-reject-errors`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-promise-reject-errors.html
+[`typescript/prefer-readonly-parameter-types`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/prefer-readonly-parameter-types.html
+[`typescript/promise-function-async`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/promise-function-async.html
+[`typescript/require-await`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/require-await.html
+[`eslint/arrow-body-style`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/arrow-body-style.html
+[`eslint/capitalized-comments`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/capitalized-comments.html
+[`eslint/max-classes-per-file`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/max-classes-per-file.html
+[`eslint/no-console`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-console.html
+[`eslint/no-duplicate-imports`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-duplicate-imports.html
+[`eslint/no-magic-numbers`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-magic-numbers.html
+[`eslint/no-negated-condition`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-negated-condition.html
+[`eslint/no-nested-ternary`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-nested-ternary.html
+[`eslint/no-redeclare`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-redeclare.html
+[`eslint/no-ternary`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-ternary.html
+[`eslint/no-throw-literal`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-throw-literal.html
+[`eslint/no-warning-comments`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-warning-comments.html
+[`eslint/prefer-object-spread`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/prefer-object-spread.html
+[`eslint/prefer-promise-reject-errors`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/prefer-promise-reject-errors.html
+[`eslint/require-await`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/require-await.html
+[`eslint/sort-imports`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/sort-imports.html
+[`eslint/sort-keys`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/sort-keys.html
+[`unicorn/custom-error-definition`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/custom-error-definition.html
+[`unicorn/max-nested-calls`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/max-nested-calls.html
+[`unicorn/no-anonymous-default-export`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-anonymous-default-export.html
+[`unicorn/no-array-for-each`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-array-for-each.html
+[`unicorn/no-array-method-this-argument`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-array-method-this-argument.html
+[`unicorn/no-array-reduce`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-array-reduce.html
+[`unicorn/no-negated-condition`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-negated-condition.html
+[`unicorn/no-nested-ternary`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-nested-ternary.html
+[`unicorn/number-literal-case`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/number-literal-case.html
+[`unicorn/prefer-module`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-module.html
+[`unicorn/prefer-ternary`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-ternary.html
+[`unicorn/prefer-top-level-await`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/prefer-top-level-await.html
+[`unicorn/throw-new-error`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/throw-new-error.html
+[`import/consistent-type-specifier-style`]: https://oxc.rs/docs/guide/usage/linter/rules/import/consistent-type-specifier-style.html
+[`import/exports-last`]: https://oxc.rs/docs/guide/usage/linter/rules/import/exports-last.html
+[`import/group-exports`]: https://oxc.rs/docs/guide/usage/linter/rules/import/group-exports.html
+[`import/no-commonjs`]: https://oxc.rs/docs/guide/usage/linter/rules/import/no-commonjs.html
+[`import/no-default-export`]: https://oxc.rs/docs/guide/usage/linter/rules/import/no-default-export.html
+[`import/no-named-export`]: https://oxc.rs/docs/guide/usage/linter/rules/import/no-named-export.html
+[`import/no-nodejs-modules`]: https://oxc.rs/docs/guide/usage/linter/rules/import/no-nodejs-modules.html
+[`import/no-relative-parent-imports`]: https://oxc.rs/docs/guide/usage/linter/rules/import/no-relative-parent-imports.html
+[`import/prefer-default-export`]: https://oxc.rs/docs/guide/usage/linter/rules/import/prefer-default-export.html
+[`promise/avoid-new`]: https://oxc.rs/docs/guide/usage/linter/rules/promise/avoid-new.html
+[`promise/prefer-await-to-callbacks`]: https://oxc.rs/docs/guide/usage/linter/rules/promise/prefer-await-to-callbacks.html
+[`promise/prefer-await-to-then`]: https://oxc.rs/docs/guide/usage/linter/rules/promise/prefer-await-to-then.html
+[`node/no-process-env`]: https://oxc.rs/docs/guide/usage/linter/rules/node/no-process-env.html
+[`node/no-top-level-await`]: https://oxc.rs/docs/guide/usage/linter/rules/node/no-top-level-await.html
+[`oxc/no-async-await`]: https://oxc.rs/docs/guide/usage/linter/rules/oxc/no-async-await.html
+[`oxc/no-optional-chaining`]: https://oxc.rs/docs/guide/usage/linter/rules/oxc/no-optional-chaining.html
+[`oxc/no-rest-spread-properties`]: https://oxc.rs/docs/guide/usage/linter/rules/oxc/no-rest-spread-properties.html
