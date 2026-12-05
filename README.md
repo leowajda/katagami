@@ -84,10 +84,10 @@ The eight families have 680 rules. Ten of them are in `nursery`, and that catego
 | `suspicious`  | Code that is probably wrong         | 75 of 75   |
 | `perf`        | Code that is slow                   | 7 of 7     |
 | `pedantic`    | Code that a strict reader questions | 100 of 109 |
-| `style`       | A second form for the same thing    | 209 of 231 |
+| `style`       | A second form for the same thing    | 208 of 231 |
 | `restriction` | A feature that the project bans     | 89 of 106  |
 
-In total, 622 of 670 rules are on. The three bug categories have no exception.
+In total, 621 of 670 rules are on. The three bug categories have no exception.
 
 The makers of Oxlint advise against `restriction` as a whole. Each of its rules bans a feature that is good in some projects. The template goes against this advice on purpose: its job is to ban, and each ban that does not fit has its exception.
 
@@ -97,7 +97,7 @@ The makers of Oxlint advise against `restriction` as a whole. Each of its rules 
 | ------------ | ------------------------------- | ---------- | --- | ------- |
 | `effecttsgo` | Effect                          | 152 of 155 | 3   | 0       |
 | `typescript` | The TypeScript language         | 103 of 111 | 8   | 4       |
-| `eslint`     | The JavaScript language         | 170 of 183 | 13  | 8       |
+| `eslint`     | The JavaScript language         | 169 of 183 | 14  | 8       |
 | `unicorn`    | Modern JavaScript forms         | 127 of 137 | 10  | 1       |
 | `import`     | Modules                         | 24 of 31   | 7   | 0       |
 | `promise`    | Promises                        | 12 of 15   | 3   | 0       |
@@ -106,12 +106,12 @@ The makers of Oxlint advise against `restriction` as a whole. Each of its rules 
 
 ### The reasons for an exception
 
-48 rules are off. Each of them has one of six reasons, and the file gives the reason as a label.
+49 rules are off. Each of them has one of six reasons, and the file gives the reason as a label.
 
 | Label         | Reason                                                               | Rules off | Example                                                                        |
 | ------------- | -------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------ |
 | EFFECT RULE   | An Effect rule reports the same code and names the Effect API to use | 8         | `eslint/no-console` is off, and `effecttsgo/global-console` stays              |
-| TWIN          | A different rule reports the same code                               | 10        | `eslint/no-throw-literal` is off, and `typescript/only-throw-error` stays      |
+| TWIN          | A different rule reports the same code                               | 11        | `eslint/no-throw-literal` is off, and `typescript/only-throw-error` stays      |
 | OPPOSITE      | The rule asks for the opposite of a rule that is on                  | 8         | `eslint/no-ternary` is off, because `unicorn/prefer-ternary` is on             |
 | CORRECT CODE  | The rule reports code that is correct in this project                | 17        | `unicorn/throw-new-error` reports each class that extends `Schema.TaggedError` |
 | FORMATTER     | `bun fmt` owns the layout                                            | 2         | `unicorn/number-literal-case` asks for a form that `bun fmt` changes back      |
@@ -180,6 +180,7 @@ Each decision has its reason, so that a later reader can judge it again.
 - **The Effect team's rules run in Oxlint.** `@effect/tsgo` adds the family `effecttsgo` to Oxlint. The `prepare` script applies it after each install, as the guide of `@effect/tsgo` says.
 - **One tool reports a problem.** The type check of Bun does not run the Effect rules, and the option `diagnostics: false` switches them off in the editor.
 - **There are no warnings.** A rule is on or off. A report stops `bun check`.
+- **The code has no comments.** The code is the source of truth, so a name must say what a comment would say. Oxlint has no rule with that purpose. `eslint/no-warning-comments` with the empty term reports each comment. The configuration files keep their comments: there a comment gives the reason for an option.
 - **`bun run fix` repairs what a tool can repair.** It applies the safe fixes of Oxlint and then formats. It does not fail when a report stays: `bun check` is the judge.
 
 ### Dead code
@@ -224,7 +225,7 @@ Each decision has its reason, so that a later reader can judge it again.
 - **`AGENTS.md` replaces the guide that `bun init` writes.** That guide tells an agent to call the Bun API directly, for example `Bun.serve` and `Bun.file`. In this template the platform comes through Effect.
 - **The guide is short, because the rules are the guide.** A report says what to change. The guide gives the map of the files, the sequence of work and the forms that the rules expect.
 - **The guide points to the guide inside the `effect` package.** That text has the version of the installed Effect.
-- **The guide tells an agent not to switch a rule off.** No tool can stop a disable comment, so the guide says it.
+- **The guide tells an agent not to switch a rule off.** A comment can switch off the rule against comments, and then no rule reports it. Thus the guide says it.
 - **`CLAUDE.md` is a link to `AGENTS.md`, and it stays in the template.** `bun create` does not copy a link. A new project has `AGENTS.md`, and Claude Code reads that file when a project has no `CLAUDE.md`.
 
 ## Gaps
@@ -232,7 +233,7 @@ Each decision has its reason, so that a later reader can judge it again.
 The template does not do these checks. Where no maintained tool has the check today, the template does not imitate it.
 
 - **A ban on a form of syntax.** This Oxlint has no rule that bans a `class` outside Effect, a `throw` or a loop.
-- **A ban on a disable comment.** A comment can switch a rule off for one line. Oxlint reports only a comment that silences nothing.
+- **A ban on each disable comment.** The rule against comments reports a comment that switches off a different rule. A comment that switches off the rule against comments gets no report.
 - **A test that returns an effect and does not run it.** The rule for this problem knows only vitest.
 - **A file that no test loads.** The coverage of Bun counts only the files that a test loads. A file with no test is not in the count.
 - **Folder zones.** `eslint/no-restricted-imports` can ban an import path for a group of files. The zones are different in each program, so the template sets none.
