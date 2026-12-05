@@ -1,4 +1,5 @@
 {
+  "$schema": "./node_modules/@effect/tsgo/schema.json",
   "compilerOptions": {
     // Bun runs the newest JavaScript, and each file is a module. The types of
     // Bun give the platform types that the types of Effect name.
@@ -32,8 +33,19 @@
     "exactOptionalPropertyTypes": true,
     "noPropertyAccessFromIndexSignature": true,
 
-    // A name that nothing uses is not an error of types. These are the values of "bun init".
+    // The linter reports a name that nothing uses. The compiler does not repeat it.
     "noUnusedLocals": false,
-    "noUnusedParameters": false
+    "noUnusedParameters": false,
+
+    // The options of the Effect rules. Oxlint reads them from this entry.
+    "plugins": [
+      {
+        "name": "@effect/language-service",
+        // Oxlint reports the Effect diagnostics. The editor does not repeat them.
+        "diagnostics": false,
+        // Each unstable API that the program uses is on this list.
+        "allowedUnstableApis": ["@effect/platform-bun/BunRuntime#runMain"]
+      }
+    ]
   }
 }

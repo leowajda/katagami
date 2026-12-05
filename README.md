@@ -29,14 +29,15 @@ This repository is such a stencil for software. It is a template for a program t
 
 ## The tools
 
-| Concern  | Owner                                              | Files                                                    |
-| -------- | -------------------------------------------------- | -------------------------------------------------------- |
-| Program  | Effect on the Bun runtime                          | `src/`                                                   |
-| Packages | `bun install`                                      | `package.json`, `bun.lock`, `[install]` in `bunfig.toml` |
-| Format   | `bun fmt`                                          | `[fmt]` in `bunfig.toml`                                 |
-| Types    | `bun check`, the type check of TypeScript 7 in Bun | `tsconfig.json`                                          |
+| Concern  | Owner                                                         | Files                                                    |
+| -------- | ------------------------------------------------------------- | -------------------------------------------------------- |
+| Program  | Effect on the Bun runtime                                     | `src/`                                                   |
+| Packages | `bun install`                                                 | `package.json`, `bun.lock`, `[install]` in `bunfig.toml` |
+| Format   | `bun fmt`                                                     | `[fmt]` in `bunfig.toml`                                 |
+| Types    | `bun check`, the type check of TypeScript 7 in Bun            | `tsconfig.json`                                          |
+| Rules    | Oxlint, with the rules of the Effect team from `@effect/tsgo` | `.oxlintrc.json`, `plugins` in `tsconfig.json`           |
 
-`bun check` is the one gate. It is a script in `package.json` with the name of Bun's own command, so a person and an agent use one name. It runs these checks in sequence: format and types.
+`bun check` is the one gate. It is a script in `package.json` with the name of Bun's own command, so a person and an agent use one name. It runs these checks in sequence: format, types and rules.
 
 ## Decisions
 
@@ -67,6 +68,16 @@ Each decision has its reason, so that a later reader can judge it again.
 - **One option changes.** `bun init` writes `noPropertyAccessFromIndexSignature` as off. Here it is on.
 - **`jsx` and `allowJs` are gone.** The program has no UI and no JavaScript file.
 - **The types of Bun stay on, also in `src`.** The types of Effect name platform types such as `AbortSignal` and `ReadableStream`. Without `@types/bun`, each of them becomes `any` and the compiler gives no error. A file with fewer types gets a weaker check, not a stricter one.
+- **The compiler does not report a name that nothing uses.** The linter owns that check.
+
+### Rules: the tools
+
+- **Oxlint is the one linter.** It has the rules of ESLint, typescript-eslint and the large plugins in one fast program, and its makers put each rule in a category.
+- **The rules read types.** `oxlint-tsgolint` gives Oxlint the type information of TypeScript 7. A rule can then see an effect that never runs or a promise that nobody awaits.
+- **The Effect team's rules run in Oxlint.** `@effect/tsgo` adds the family `effecttsgo` to Oxlint. The `prepare` script applies it after each install, as the guide of `@effect/tsgo` says.
+- **One tool reports a problem.** The type check of Bun does not run the Effect rules, and the option `diagnostics: false` switches them off in the editor.
+- **There are no warnings.** A rule is on or off. A report stops `bun check`.
+- **`bun run fix` repairs what a tool can repair.** It applies the safe fixes of Oxlint and then formats. It does not fail when a report stays: `bun check` is the judge.
 
 ## Licence
 

@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
+
+  // THE FAMILIES. One family is one plugin of Oxlint.
+  "plugins": [
+    "effecttsgo", // Effect: the rules of the Effect team
+    "typescript", // the TypeScript language
+    "eslint", // the JavaScript language
+    "unicorn", // modern JavaScript forms
+    "import", // modules
+    "promise", // promises
+    "node", // the Node API
+    "oxc" // the bug rules of Oxlint
+  ],
+
+  // HOW OXLINT RUNS.
+  "options": {
+    // The Effect rules and many TypeScript rules read the types of the program.
+    "typeAware": true,
+    // There are no warnings. Each report stops the check.
+    "denyWarnings": true,
+    // A disable comment that silences nothing is an error.
+    "reportUnusedDisableDirectives": "error"
+  },
+
+  // THE CATEGORIES. A category is on for each family at one time.
+  "categories": {
+    "correctness": "error", // code that is wrong
+    "suspicious": "error", // code that is probably wrong
+    "perf": "error" // code that is slow
+  }
+}
