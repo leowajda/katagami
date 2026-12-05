@@ -9,6 +9,9 @@
     "fix": "oxlint --fix; bun fmt",
     "prepare": "effect-tsgo patch --oxlint"
   },
+  "bun-create": {
+    "start": "bun check"
+  },
   "dependencies": {
     "@effect/platform-bun": "4.2.0",
     "effect": "4.2.0"

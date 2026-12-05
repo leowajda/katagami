@@ -4,6 +4,23 @@ Katagami (型紙) are Japanese paper stencils. A dyer cuts a pattern into the pa
 
 This repository is such a stencil for software. It is a template for a program that runs on [Bun](https://bun.com) and that you write with [Effect](https://effect.website). A project that you make from it has its types, its rules, its format and its tests from the first minute.
 
+## Use
+
+```sh
+bun create leowajda/katagami my-program
+cd my-program
+bun check
+```
+
+`bun create` copies the template, gives the project the name of its folder, installs the packages and makes the first commit. `bun check` then runs each check: format, types, rules, dead code and tests.
+
+| Command       | It does                                      |
+| ------------- | -------------------------------------------- |
+| `bun start`   | Runs the program                             |
+| `bun check`   | Runs each check; this is the one gate        |
+| `bun run fix` | Repairs what a tool can repair, then formats |
+| `bun test`    | Runs only the tests                          |
+
 ## What it is
 
 - **A template.** You make a project from it with one command. The project is yours and has no link back to this repository.
@@ -178,6 +195,14 @@ Each decision has its reason, so that a later reader can judge it again.
 - **The helper has its own tests.** `test/lib/effect.test.ts` tests the clock, the release of a resource and the new copy of the services. The time limit has no test there: the helper has no form for a test that must fail.
 - **The order of the tests is random.** A test that needs an earlier test fails soon.
 - **Each line and each function of a file that a test loads must run in a test.** The count includes the helper. A program that agents write needs a test for each path.
+
+### Template
+
+- **The repository is the template.** There is no build step and no generator between this repository and a new project.
+- **`bun create` is the one way in.** It reads the default branch of the repository on GitHub.
+- **Some files stay in the template.** A new project does not get `README.md`, `LICENSE.md` and `.gitattributes`. They describe the template, and `.gitattributes` keeps them out of the copy from GitHub. A copy from a local folder gets each file.
+- **The `bun-create` block names the first command, `bun check`.** Bun removes the block from the new project.
+- **No name in a file depends on the project.** The key of a service is the name of its class, so a project with a new name passes from the first minute.
 
 ## Gaps
 
