@@ -36,8 +36,9 @@ This repository is such a stencil for software. It is a template for a program t
 | Format   | `bun fmt`                                                     | `[fmt]` in `bunfig.toml`                                 |
 | Types    | `bun check`, the type check of TypeScript 7 in Bun            | `tsconfig.json`                                          |
 | Rules    | Oxlint, with the rules of the Effect team from `@effect/tsgo` | `.oxlintrc.json`, `plugins` in `tsconfig.json`           |
+| Tests    | `bun test`, with a small helper for effects                   | `test/`, `[test]` in `bunfig.toml`                       |
 
-`bun check` is the one gate. It is a script in `package.json` with the name of Bun's own command, so a person and an agent use one name. It runs these checks in sequence: format, types and rules.
+`bun check` is the one gate. It is a script in `package.json` with the name of Bun's own command, so a person and an agent use one name. It runs these checks in sequence: format, types, rules and tests.
 
 ## The rules
 
@@ -160,12 +161,25 @@ Each decision has its reason, so that a later reader can judge it again.
 - **There are no warnings.** A rule is on or off. A report stops `bun check`.
 - **`bun run fix` repairs what a tool can repair.** It applies the safe fixes of Oxlint and then formats. It does not fail when a report stays: `bun check` is the judge.
 
+### Tests
+
+- **The test runner is `bun test`.** The template has no second runner and no test package.
+- **`test/lib/effect.ts` is the one helper.** A test of Bun cannot run an effect, so the helper does it.
+- **`it.effect` gives the test a test clock and a test console.** A test moves the time by hand and reads what the program printed. `it.live` uses the real clock and the real console. The two names have the meaning that they have in `@effect/vitest`.
+- **`tester(layer)` makes an `it` with the services of a layer.** Each test builds the layer again, so one test cannot change the state of the next test. The `layer` function of `@effect/vitest` is different: it builds the services one time for a group of tests.
+- **A test that Bun stops at its time limit releases what it holds.** The helper interrupts the effect and waits for its finalizers. The report then shows only the time limit: a failure of a finalizer is not in it.
+- **The helper has its own tests.** `test/lib/effect.test.ts` tests the clock, the release of a resource and the new copy of the services. The time limit has no test there: the helper has no form for a test that must fail.
+- **The order of the tests is random.** A test that needs an earlier test fails soon.
+- **Each line and each function of a file that a test loads must run in a test.** The count includes the helper. A program that agents write needs a test for each path.
+
 ## Gaps
 
 The template does not do these checks. Where no maintained tool has the check today, the template does not imitate it.
 
 - **A ban on a form of syntax.** This Oxlint has no rule that bans a `class` outside Effect, a `throw` or a loop.
 - **A ban on a disable comment.** A comment can switch a rule off for one line. Oxlint reports only a comment that silences nothing.
+- **A test that returns an effect and does not run it.** The rule for this problem knows only vitest.
+- **A file that no test loads.** The coverage of Bun counts only the files that a test loads. A file with no test is not in the count.
 - **Folder zones.** `eslint/no-restricted-imports` can ban an import path for a group of files. The zones are different in each program, so the template sets none.
 
 ## Licence

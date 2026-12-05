@@ -6,6 +6,15 @@ linker = "isolated"
 # A package that is absent is an error. Bun does not download it at run time.
 auto = "disable"
 
+[test]
+# The order of the tests changes with each run, so no test can need a different test.
+randomize = true
+# Each line and each function of a file that a test loads must run in a test.
+# The count includes the helper in test/lib. It does not include the test files.
+coverage = true
+coverageThreshold = { lines = 1.0, functions = 1.0 }
+coverageSkipTestFiles = true
+
 [fmt]
 # The format of the Effect code base. The examples of the Effect team and the
 # code of this project look the same.

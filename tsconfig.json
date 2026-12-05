@@ -53,7 +53,7 @@
           { "target": "taggedClass", "pattern": "identifier" }
         ],
         // Each unstable API that the program uses is on this list.
-        "allowedUnstableApis": ["@effect/platform-bun/BunRuntime#runMain"]
+        "allowedUnstableApis": ["@effect/platform-bun/BunRuntime#runMain", "effect/testing/TestConsole"]
       }
     ]
   }
