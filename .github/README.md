@@ -5,6 +5,7 @@
   <img alt="型紙 Katagami" src="../art/genesis-dark.svg">
 </picture>
 <br>
+<br>
 
 [Bun] template for [Effect] programs that agents write. Each check runs at its strictest setting: each [Oxlint] [category] except `nursery` is an error, so a rule that a new Oxlint version adds is on from its first day. Effect comes first: a general rule that reports correct Effect code is off. Each function has a written return type, the code has no comments, and each line that a test loads must run ([coverage]).
 
