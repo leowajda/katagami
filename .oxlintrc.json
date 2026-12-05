@@ -30,8 +30,7 @@
     // ────────────────────────────────────────────────────────────────────────
     // TYPESCRIPT (typescript)
     // ────────────────────────────────────────────────────────────────────────
-    "typescript/explicit-function-return-type": "off", // the compiler infers the types of an effect
-    "typescript/explicit-module-boundary-types": "off", // the compiler infers the types of an effect
+    "typescript/explicit-module-boundary-types": "off", // typescript/explicit-function-return-type reports the same code
     "typescript/no-empty-interface": "off", // typescript/no-empty-object-type replaces it
     "typescript/no-var-requires": "off", // typescript/no-require-imports reports the same code
     "typescript/non-nullable-type-assertion-style": "off", // asks for "!", and typescript/no-non-null-assertion bans it

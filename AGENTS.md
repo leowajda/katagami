@@ -56,6 +56,7 @@ treeView-beta
 
 - **Imports.** Import from `"effect"` in one form: `import { Effect } from "effect"`. Put each `import type` on its own line.
 - **Functions.** Write a function that returns an effect as `Effect.fn("name")(function* () { ... })`.
+- **Return types.** Write the return type of each function. No rule checks the generator of an `Effect.fn`, so give it the type `Effect.fn.Return<A, E, R>` yourself.
 - **Comments.** Do not write a comment in the code. The code is the source of truth: put the meaning into a name.
 - **Data.** Describe each value that enters or leaves the program with a Schema. Give each identifier a brand.
 - **Errors.** Write an error as a `Schema.TaggedError` class. Do not use `throw`. Do not write a class that extends `Error`.

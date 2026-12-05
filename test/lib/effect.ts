@@ -37,10 +37,10 @@ const run = <A, E, R>(
 export const tester = <R, E>(services: Layer.Layer<R, E>): Tester<R> => {
   const servicesOrDefect = services.pipe(Layer.orDie)
   return {
-    effect: (name, body) => {
+    effect: (name, body): void => {
       run(name, body, Layer.provideMerge(servicesOrDefect, TestClockAndConsole))
     },
-    live: (name, body) => {
+    live: (name, body): void => {
       run(name, body, servicesOrDefect)
     }
   }

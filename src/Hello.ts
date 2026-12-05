@@ -9,7 +9,7 @@ export class Hello extends Context.Service<
   static readonly layer = Layer.succeed(
     Hello,
     Hello.of({
-      say: Effect.fn("Hello.say")(function* (name: string) {
+      say: Effect.fn("Hello.say")(function* (name: string): Effect.fn.Return<void> {
         yield* Console.log(`Hello, ${name}!`)
       })
     })
