@@ -5,20 +5,41 @@
 <filter id="redg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="3"/></filter></defs><style>
 #hotglow{transform-box:fill-box;transform-origin:center}
-@keyframes on{0%,100%{opacity:1}}
-@keyframes off{0%,100%{opacity:0}}
-@keyframes flick{0%,29%{opacity:0}30%,44%{opacity:1}45%,59%{opacity:.2}60%,100%{opacity:1}}
+@keyframes kc1{0%,1.874%{opacity:0}1.875%,6.624%{opacity:1}6.625%,99.999%{opacity:0}100%{opacity:0}}
+@keyframes kc2{0%,6.624%{opacity:0}6.625%,11.374%{opacity:1}11.375%,99.999%{opacity:0}100%{opacity:0}}
+@keyframes kc3{0%,11.374%{opacity:0}11.375%,17.624%{opacity:1}17.625%,99.999%{opacity:0}100%{opacity:0}}
+@keyframes kc4{0%,17.624%{opacity:0}17.625%,18.499%{opacity:1}18.5%,99.999%{opacity:0}100%{opacity:0}}
+@keyframes kc5{0%,18.499%{opacity:0}18.5%,19.749%{opacity:1}19.75%,99.999%{opacity:0}100%{opacity:0}}
+@keyframes kmain{0%,19.749%{opacity:0}19.75%,99.999%{opacity:1}100%{opacity:1}}
+@keyframes kn0{0%,21.249%{opacity:0}21.25%,22.187%{opacity:0}22.188%,22.624%{opacity:1}22.625%,23.124%{opacity:0.2}23.125%,99.999%{opacity:1}100%{opacity:1}}
+@keyframes kn1{0%,22.124%{opacity:0}22.125%,23.062%{opacity:0}23.063%,23.499%{opacity:1}23.5%,23.999%{opacity:0.2}24%,99.999%{opacity:1}100%{opacity:1}}
+@keyframes kn2{0%,22.999%{opacity:0}23%,23.936%{opacity:0}23.937%,24.374%{opacity:1}24.375%,24.874%{opacity:0.2}24.875%,99.999%{opacity:1}100%{opacity:1}}
+@keyframes kn3{0%,23.874%{opacity:0}23.875%,24.812%{opacity:0}24.813%,25.249%{opacity:1}25.25%,25.749%{opacity:0.2}25.75%,99.999%{opacity:1}100%{opacity:1}}
+@keyframes kn4{0%,24.749%{opacity:0}24.75%,25.687%{opacity:0}25.688%,26.124%{opacity:1}26.125%,26.624%{opacity:0.2}26.625%,99.999%{opacity:1}100%{opacity:1}}
+@keyframes kn5{0%,25.624%{opacity:0}25.625%,26.562%{opacity:0}26.563%,26.999%{opacity:1}27%,27.499%{opacity:0.2}27.5%,99.999%{opacity:1}100%{opacity:1}}
+@keyframes kn6{0%,26.499%{opacity:0}26.5%,27.437%{opacity:0}27.438%,27.874%{opacity:1}27.875%,28.374%{opacity:0.2}28.375%,99.999%{opacity:1}100%{opacity:1}}
+@keyframes kn7{0%,27.374%{opacity:0}27.375%,28.312%{opacity:0}28.313%,28.749%{opacity:1}28.75%,29.249%{opacity:0.2}29.25%,99.999%{opacity:1}100%{opacity:1}}
+@keyframes kn8{0%,29.999%{opacity:0}30%,30.937%{opacity:0}30.938%,31.374%{opacity:1}31.375%,31.874%{opacity:0.2}31.875%,99.999%{opacity:1}100%{opacity:1}}
+@keyframes kn9{0%,29.124%{opacity:0}29.125%,30.062%{opacity:0}30.063%,30.499%{opacity:1}30.5%,30.999%{opacity:0.2}31%,99.999%{opacity:1}100%{opacity:1}}
 @keyframes pulse{0%,100%{opacity:.15}50%{opacity:.7}}
 .cut{opacity:0}
-#c1{animation:on .38s linear .15s}
-#c2{animation:on .38s linear .53s}
-#c3{animation:on .5s linear .91s}
-#c4{animation:on .07s linear 1.41s}
-#c5{animation:on .1s linear 1.48s}
-#main{animation:off 1.58s linear 0s}
-.n{animation:flick .25s linear both;animation-delay:calc(1.7s + var(--i)*.07s)}
-.hot{animation:flick .25s linear 2.4s both}
-#hotglow{opacity:.15;animation:pulse 2.4s ease-in-out 2.8s infinite}
+#c1{animation:kc1 8s linear infinite}
+#c2{animation:kc2 8s linear infinite}
+#c3{animation:kc3 8s linear infinite}
+#c4{animation:kc4 8s linear infinite}
+#c5{animation:kc5 8s linear infinite}
+#main{animation:kmain 8s linear infinite}
+.n[style="--i:0"]{animation:kn0 8s linear infinite}
+.n[style="--i:1"]{animation:kn1 8s linear infinite}
+.n[style="--i:2"]{animation:kn2 8s linear infinite}
+.n[style="--i:3"]{animation:kn3 8s linear infinite}
+.n[style="--i:4"]{animation:kn4 8s linear infinite}
+.n[style="--i:5"]{animation:kn5 8s linear infinite}
+.n[style="--i:6"]{animation:kn6 8s linear infinite}
+.n[style="--i:7"]{animation:kn7 8s linear infinite}
+.n.hot[style="--i:8"]{animation:kn8 8s linear infinite}
+.n[style="--i:9"]{animation:kn9 8s linear infinite}
+#hotglow{opacity:.15;animation:pulse 2.4s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important}}
 </style><rect width="1280" height="640" fill="#040203"/><g id="main">
 <rect id="rule" x="56" y="40" width="2.5" height="560" fill="#d8090a"/>
