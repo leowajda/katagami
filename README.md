@@ -29,13 +29,19 @@ This repository is such a stencil for software. It is a template for a program t
 
 ## The tools
 
-| Concern  | Owner         | Files                                                    |
-| -------- | ------------- | -------------------------------------------------------- |
-| Packages | `bun install` | `package.json`, `bun.lock`, `[install]` in `bunfig.toml` |
+| Concern  | Owner                     | Files                                                    |
+| -------- | ------------------------- | -------------------------------------------------------- |
+| Program  | Effect on the Bun runtime | `src/`                                                   |
+| Packages | `bun install`             | `package.json`, `bun.lock`, `[install]` in `bunfig.toml` |
 
 ## Decisions
 
 Each decision has its reason, so that a later reader can judge it again.
+
+### Program
+
+- **The example is one service and one entry file.** It shows the smallest Effect program. The program has a service, its layer, and an entry that provides the layer and runs the program.
+- **In the program, only `src/main.ts` runs an effect.** Each other file only describes effects, so a test can run them with different services.
 
 ### Packages
 

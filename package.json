@@ -1,14 +1,18 @@
 {
   "name": "katagami",
-  "module": "index.ts",
   "type": "module",
   "private": true,
   "packageManager": "bun@1.4.5",
   "scripts": {
+    "start": "bun src/main.ts",
     "typecheck": "bun check"
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
     "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.2.0",
+    "effect": "4.2.0"
   }
 }
