@@ -1,5 +1,6 @@
 # A project that "bun create" makes from GitHub does not get these files.
 # They describe the template, not the project.
 /.gitattributes export-ignore
+/.github/workflows/template.yml export-ignore
 /LICENSE.md export-ignore
 /README.md export-ignore

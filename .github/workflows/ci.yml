@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+    # "main" and "master" are the two usual names of a default branch.
+    branches: [main, master]
+  pull_request:
+
+# A job gets no permission that it does not name.
+permissions: {}
+
+# A new push stops the run of the push before it.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The job does not push, so the token does not stay in the folder.
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          # The Bun version is the one that "packageManager" names.
+          bun-version-file: package.json
+      # Install exactly what bun.lock says. Fail if package.json disagrees.
+      - run: bun ci
+      # Fail on a package with a known vulnerability.
+      - run: bun audit
+      # The one gate: format, types, rules, dead code and tests.
+      - run: bun check

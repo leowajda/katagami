@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    # A version must be public for seven days before an update proposes it.
+    cooldown:
+      default-days: 7
+    groups:
+      # @effect/tsgo supports exact versions of these tools, so they move together.
+      toolchain:
+        patterns: ["@effect/tsgo", "typescript", "oxlint", "oxlint-tsgolint"]
+      # The packages of Effect have one version.
+      effect:
+        patterns: ["effect", "@effect/*"]
+        exclude-patterns: ["@effect/tsgo"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
