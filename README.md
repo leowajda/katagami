@@ -46,17 +46,18 @@ bun check
 
 ## The tools
 
-| Concern        | Owner                                                         | Files                                                    |
-| -------------- | ------------------------------------------------------------- | -------------------------------------------------------- |
-| Program        | Effect on the Bun runtime                                     | `src/`                                                   |
-| Packages       | `bun install`                                                 | `package.json`, `bun.lock`, `[install]` in `bunfig.toml` |
-| Format         | `bun fmt`                                                     | `[fmt]` in `bunfig.toml`                                 |
-| Types          | `bun check`, the type check of TypeScript 7 in Bun            | `tsconfig.json`                                          |
-| Rules          | Oxlint, with the rules of the Effect team from `@effect/tsgo` | `.oxlintrc.json`, `plugins` in `tsconfig.json`           |
-| Dead code      | knip                                                          | `knip.jsonc`                                             |
-| Tests          | `bun test`, with a small helper for effects                   | `test/`, `[test]` in `bunfig.toml`                       |
-| Gate on GitHub | GitHub Actions: `bun ci`, `bun audit`, `bun check`            | `.github/workflows/ci.yml`                               |
-| Updates        | Dependabot                                                    | `.github/dependabot.yml`                                 |
+| Concern          | Owner                                                         | Files                                                    |
+| ---------------- | ------------------------------------------------------------- | -------------------------------------------------------- |
+| Program          | Effect on the Bun runtime                                     | `src/`                                                   |
+| Packages         | `bun install`                                                 | `package.json`, `bun.lock`, `[install]` in `bunfig.toml` |
+| Format           | `bun fmt`                                                     | `[fmt]` in `bunfig.toml`                                 |
+| Types            | `bun check`, the type check of TypeScript 7 in Bun            | `tsconfig.json`                                          |
+| Rules            | Oxlint, with the rules of the Effect team from `@effect/tsgo` | `.oxlintrc.json`, `plugins` in `tsconfig.json`           |
+| Dead code        | knip                                                          | `knip.jsonc`                                             |
+| Tests            | `bun test`, with a small helper for effects                   | `test/`, `[test]` in `bunfig.toml`                       |
+| Gate on GitHub   | GitHub Actions: `bun ci`, `bun audit`, `bun check`            | `.github/workflows/ci.yml`                               |
+| Updates          | Dependabot                                                    | `.github/dependabot.yml`                                 |
+| Guide for agents | `AGENTS.md`, the file that each agent reads                   | `AGENTS.md`                                              |
 
 `bun check` is the one gate. It is a script in `package.json` with the name of Bun's own command, so a person, an agent and CI use one name. It runs these checks in sequence: format, types, rules, dead code and tests.
 
@@ -202,7 +203,7 @@ Each decision has its reason, so that a later reader can judge it again.
 
 - **The repository is the template.** There is no build step and no generator between this repository and a new project.
 - **`bun create` is the one way in.** It reads the default branch of the repository on GitHub.
-- **Some files stay in the template.** A new project does not get `README.md`, `LICENSE.md`, `.gitattributes` and `.github/workflows/template.yml`. They describe the template, and `.gitattributes` keeps them out of the copy from GitHub. A copy from a local folder gets each file.
+- **Some files stay in the template.** A new project does not get `README.md`, `LICENSE.md`, `.gitattributes`, `.github/workflows/template.yml` and `CLAUDE.md`. They describe the template, and `.gitattributes` keeps them out of the copy from GitHub. A copy from a local folder gets each file that is not a link.
 - **The `bun-create` block names the first command, `bun check`.** Bun removes the block from the new project.
 - **No name in a file depends on the project.** The key of a service is the name of its class, so a project with a new name passes from the first minute.
 
@@ -217,6 +218,14 @@ Each decision has its reason, so that a later reader can judge it again.
 - **Dependabot waits seven days before it proposes a version.** People usually find a bad release in that time.
 - **The tools of the type check and the lint move in one update.** `@effect/tsgo` supports exact versions of TypeScript, Oxlint and `oxlint-tsgolint`.
 - **`template.yml` is for the template only.** It makes a project with `bun create` and runs `bun check` in it.
+
+### Guide for agents
+
+- **`AGENTS.md` replaces the guide that `bun init` writes.** That guide tells an agent to call the Bun API directly, for example `Bun.serve` and `Bun.file`. In this template the platform comes through Effect.
+- **The guide is short, because the rules are the guide.** A report says what to change. The guide gives the map of the files, the sequence of work and the forms that the rules expect.
+- **The guide points to the guide inside the `effect` package.** That text has the version of the installed Effect.
+- **The guide tells an agent not to switch a rule off.** No tool can stop a disable comment, so the guide says it.
+- **`CLAUDE.md` is a link to `AGENTS.md`, and it stays in the template.** `bun create` does not copy a link. A new project has `AGENTS.md`, and Claude Code reads that file when a project has no `CLAUDE.md`.
 
 ## Gaps
 
