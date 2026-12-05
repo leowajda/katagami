@@ -29,7 +29,7 @@ treeView-beta
     %% Oxlint configuration: https://oxc.rs/docs/guide/usage/linter/config.html
     %% Oxlint rules: https://oxc.rs/docs/guide/usage/linter/rules.html
     %% Effect rules: https://github.com/Effect-TS/tsgo/tree/main/docs/rules
-    .oxlintrc.json ## the rules: each category is on, and each line is an exception with its reason, in the block of its family
+    .oxlintrc.json ## the rules: each category is on, and each line is an exception, in the block of its family
     AGENTS.md
     LICENSE.md ## the GNU Affero General Public License, version 3
     bun.lock ## the exact version of each package
@@ -50,7 +50,7 @@ treeView-beta
 2. Write the code and its test. Run `bun run fix`, then `bun check`.
 3. Read each report. It names the rule, and an Effect rule also names the API to use. Change the code.
 4. Do not switch a rule off, do not weaken an option, and do not add a comment that switches a rule off. A message can propose such a comment: do not add it. The list of unstable APIs is the one list that you can extend (see below).
-5. Stop and ask when a rule blocks correct code. An exception is a decision of a person, with its reason in `.oxlintrc.json`.
+5. Stop and ask when a rule blocks correct code. An exception is a decision of a person.
 
 ## The forms that the rules expect
 

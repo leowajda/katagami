@@ -45,7 +45,7 @@ Oxlint runs eight families of rules. Each [category](https://oxc.rs/docs/guide/u
 | `node`       | [eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n)                                 | 10 of 11   |
 | `oxc`        | [Oxlint's own rules](https://oxc.rs/docs/guide/usage/linter/rules.html)                                | 24 of 27   |
 
-In total, 622 of 670 rules are on, with Oxlint 1.96.0 and `@effect/tsgo` 0.74.4. `.oxlintrc.json` has only the exceptions: the 48 rules in the two tables below, and 13 rules with an option. Each rule name in the tables is a link to the description of the rule.
+In total, 622 of 670 rules are on, with Oxlint 1.96.0 and `@effect/tsgo` 0.74.4. `.oxlintrc.json` has only the exceptions: 48 rules that are off and 13 rules with an option. The three tables below give the reason for each exception. Each rule name is a link to the description of the rule.
 
 ### Off because of a different rule
 
@@ -108,6 +108,24 @@ The rule reports code that the template accepts.
 | [`promise/prefer-await-to-then`]                  | It takes `Effect.catch(...)` for the `catch` of a promise.                                                              |
 | [`oxc/no-optional-chaining`]                      | It is for old runtimes. Bun has `?.`.                                                                                   |
 
+### On with an option
+
+| Rule                                         | Why                                                                                                                   |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [`typescript/array-type`]                    | It asks for `Array<A>` and `ReadonlyArray<A>`, as the Effect code base writes them.                                   |
+| [`typescript/explicit-member-accessibility`] | The default asks for `public` on each member. The option bans the word.                                               |
+| [`typescript/no-empty-object-type`]          | It permits an interface that names the type of a Schema: `interface User extends Schema.Schema.Type<typeof User> {}`. |
+| [`typescript/no-namespace`]                  | It permits `declare namespace`, which holds only types.                                                               |
+| [`eslint/func-names`]                        | It permits a generator with no name: `Effect.gen(function* () { ... })`.                                              |
+| [`eslint/id-length`]                         | It permits `_`, a type parameter such as `A`, `E` or `R`, and the field names of the data.                            |
+| [`eslint/new-cap`]                           | It permits a call with a capital letter: `Schema.Struct(...)`.                                                        |
+| [`eslint/no-param-reassign`]                 | It is stricter than the default: a function does not change a property of its parameter.                              |
+| [`eslint/no-underscore-dangle`]              | It permits `_tag`, the name that Effect gives to the tag of a value.                                                  |
+| [`eslint/no-use-before-define`]              | It permits a function that names a class or a constant from below it: `Schema.suspend(() => File)`.                   |
+| [`eslint/no-warning-comments`]               | The empty term is in each comment, so the rule reports each comment.                                                  |
+| [`eslint/one-var`]                           | It asks for one `const` for each name. The default asks for one `const` for a scope.                                  |
+| [`unicorn/filename-case`]                    | It permits a module with the name of its class: `Hello.ts`.                                                           |
+
 ## Tests
 
 `bun test` runs the tests in random order, and each line that a test loads must run. Bun cannot run an effect, so `test/lib/effect.ts` has one small helper.
@@ -135,7 +153,7 @@ The template is an opinionated answer to this problem: it relies on Effect. Sche
 
 Each check comes from a tool that other people maintain. The template has no rules of its own, no generator and no framework. One tool owns one job: Oxlint reports the Effect diagnostics, so the editor and the type check do not repeat them. Where Bun has a command, the template uses it. The format is the one of the Effect code base.
 
-The code says what it does. A function has a written return type, so a change of its result is a visible change. The code has no comments: it is the source of truth, so a name must say what a comment would say. Oxlint has no rule for this, so `eslint/no-warning-comments` has an empty term and reports each comment. A configuration file keeps a short comment where an option needs a reason.
+The code says what it does. A function has a written return type, so a change of its result is a visible change. The code has no comments: it is the source of truth, so a name must say what a comment would say. Oxlint has no rule for this, so `eslint/no-warning-comments` has an empty term and reports each comment. The ban is for code: `tsconfig.json`, `bunfig.toml` and `knip.jsonc` keep a short comment where an option needs a reason.
 
 ## Gaps
 
@@ -161,10 +179,13 @@ The template does not do these checks.
 [`effecttsgo/prefer-schema-over-json`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/prefer-schema-over-json.md
 [`effecttsgo/process-env`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/process-env.md
 [`effecttsgo/unnecessary-arrow-block`]: https://github.com/Effect-TS/tsgo/blob/main/docs/rules/unnecessary-arrow-block.md
+[`typescript/array-type`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/array-type.html
 [`typescript/explicit-function-return-type`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-function-return-type.html
+[`typescript/explicit-member-accessibility`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-member-accessibility.html
 [`typescript/explicit-module-boundary-types`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-module-boundary-types.html
 [`typescript/no-empty-interface`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-empty-interface.html
 [`typescript/no-empty-object-type`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-empty-object-type.html
+[`typescript/no-namespace`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-namespace.html
 [`typescript/no-non-null-assertion`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-non-null-assertion.html
 [`typescript/no-require-imports`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-require-imports.html
 [`typescript/no-var-requires`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-var-requires.html
@@ -176,22 +197,30 @@ The template does not do these checks.
 [`typescript/require-await`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/require-await.html
 [`eslint/arrow-body-style`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/arrow-body-style.html
 [`eslint/capitalized-comments`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/capitalized-comments.html
+[`eslint/func-names`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/func-names.html
+[`eslint/id-length`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/id-length.html
 [`eslint/max-classes-per-file`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/max-classes-per-file.html
+[`eslint/new-cap`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/new-cap.html
 [`eslint/no-console`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-console.html
 [`eslint/no-duplicate-imports`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-duplicate-imports.html
 [`eslint/no-magic-numbers`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-magic-numbers.html
 [`eslint/no-negated-condition`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-negated-condition.html
 [`eslint/no-nested-ternary`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-nested-ternary.html
+[`eslint/no-param-reassign`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-param-reassign.html
 [`eslint/no-redeclare`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-redeclare.html
 [`eslint/no-ternary`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-ternary.html
 [`eslint/no-throw-literal`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-throw-literal.html
+[`eslint/no-underscore-dangle`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-underscore-dangle.html
+[`eslint/no-use-before-define`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-use-before-define.html
 [`eslint/no-warning-comments`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-warning-comments.html
+[`eslint/one-var`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/one-var.html
 [`eslint/prefer-object-spread`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/prefer-object-spread.html
 [`eslint/prefer-promise-reject-errors`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/prefer-promise-reject-errors.html
 [`eslint/require-await`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/require-await.html
 [`eslint/sort-imports`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/sort-imports.html
 [`eslint/sort-keys`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/sort-keys.html
 [`unicorn/custom-error-definition`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/custom-error-definition.html
+[`unicorn/filename-case`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/filename-case.html
 [`unicorn/max-nested-calls`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/max-nested-calls.html
 [`unicorn/no-anonymous-default-export`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-anonymous-default-export.html
 [`unicorn/no-array-for-each`]: https://oxc.rs/docs/guide/usage/linter/rules/unicorn/no-array-for-each.html
