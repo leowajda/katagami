@@ -1,9 +1,11 @@
-# A project that "bun create" makes from GitHub does not get these files.
+# A new project does not get these files: "bun create" leaves them out, and
+# after "Use this template" the template-cleanup workflow removes them.
 # They describe the template, not the project.
 /.gitattributes export-ignore
+/.github/README.md export-ignore
 /.github/workflows/template.yml export-ignore
-/README.md export-ignore
+/.github/workflows/template-cleanup.yml export-ignore
 # CLAUDE.md is a link to AGENTS.md, and "bun create" does not copy a link.
 # No project gets it, also not from GitHub.
 /CLAUDE.md export-ignore
-/art export-ignore
+/art/** export-ignore
