@@ -20,20 +20,25 @@
 
   // Each line is an exception with its reason: a rule that is off, or a rule with an option.
   "rules": {
-    // effecttsgo
-    "effecttsgo/api-stability-leak": "off", // checks the public API of a library
-    "effecttsgo/missing-pipeable-signature": "off", // checks the public API of a library
+    // ────────────────────────────────────────────────────────────────────────
+    // EFFECT (effecttsgo)
+    // ────────────────────────────────────────────────────────────────────────
+    "effecttsgo/api-stability-leak": "off", // for the makers of a library: it compares the @stability tags of exports
+    "effecttsgo/missing-pipeable-signature": "off", // asks for a second, pipeable signature on each exported function
     "effecttsgo/prefer-schema-over-json": "off", // effecttsgo/global-json replaces it
 
-    // typescript
+    // ────────────────────────────────────────────────────────────────────────
+    // TYPESCRIPT (typescript)
+    // ────────────────────────────────────────────────────────────────────────
     "typescript/explicit-function-return-type": "off", // the compiler infers the types of an effect
     "typescript/explicit-module-boundary-types": "off", // the compiler infers the types of an effect
     "typescript/no-empty-interface": "off", // typescript/no-empty-object-type replaces it
     "typescript/no-var-requires": "off", // typescript/no-require-imports reports the same code
     "typescript/non-nullable-type-assertion-style": "off", // asks for "!", and typescript/no-non-null-assertion bans it
-    "typescript/prefer-readonly-parameter-types": "off", // reports each parameter that is an effect
+    "typescript/prefer-readonly-parameter-types": "off", // reports a parameter that is an Effect, a Layer or an Option
     "typescript/promise-function-async": "off", // asks for the "async" that effecttsgo/async-function bans
     "typescript/require-await": "off", // effecttsgo/async-function bans each async function
+
     // The Effect code base writes Array<A> and ReadonlyArray<A>.
     "typescript/array-type": ["error", { "default": "generic", "readonly": "generic" }],
     // The default asks for "public" on each member. This option bans the word.
@@ -43,7 +48,9 @@
     // "declare namespace" holds only types.
     "typescript/no-namespace": ["error", { "allowDeclarations": true }],
 
-    // eslint
+    // ────────────────────────────────────────────────────────────────────────
+    // JAVASCRIPT (eslint)
+    // ────────────────────────────────────────────────────────────────────────
     "eslint/arrow-body-style": "off", // effecttsgo/unnecessary-arrow-block reports the same code
     "eslint/capitalized-comments": "off", // eslint/no-warning-comments bans each comment
     "eslint/max-classes-per-file": "off", // a module has a service or a Schema class together with its error classes
@@ -58,6 +65,7 @@
     "eslint/require-await": "off", // effecttsgo/async-function bans each async function
     "eslint/sort-imports": "off", // bun fmt sorts the imports
     "eslint/sort-keys": "off", // the fields of a Schema have the order of the encoded value
+
     // A generator has no name: Effect.gen(function* () { ... })
     "eslint/func-names": ["error", "always", { "generators": "never" }],
     // A, E and R are the type parameters of an effect. A field has the name that the data gives it: { x, y }
@@ -75,7 +83,9 @@
     // The default asks for one "const" for all the names of a scope. This option asks for one for each name.
     "eslint/one-var": ["error", "never"],
 
-    // unicorn
+    // ────────────────────────────────────────────────────────────────────────
+    // MODERN JAVASCRIPT (unicorn)
+    // ────────────────────────────────────────────────────────────────────────
     "unicorn/custom-error-definition": "off", // effecttsgo/extends-native-error bans a class that extends Error
     "unicorn/max-nested-calls": "off", // a Schema has calls inside calls: Schema.Array(Schema.Option(...))
     "unicorn/no-anonymous-default-export": "off", // import/no-default-export bans each default export
@@ -86,10 +96,13 @@
     "unicorn/number-literal-case": "off", // bun fmt owns the case of a number
     "unicorn/prefer-top-level-await": "off", // asks for the "await" that node/no-top-level-await bans
     "unicorn/throw-new-error": "off", // takes a class that extends Schema.TaggedError for an error with no "new"
+
     // A module has the name of its class: Hello.ts
     "unicorn/filename-case": ["error", { "cases": { "kebabCase": true, "pascalCase": true } }],
 
-    // import
+    // ────────────────────────────────────────────────────────────────────────
+    // MODULES (import)
+    // ────────────────────────────────────────────────────────────────────────
     "import/exports-last": "off", // each name has its "export" at its declaration
     "import/group-exports": "off", // each name has its "export" at its declaration
     "import/no-commonjs": "off", // unicorn/prefer-module reports the same code
@@ -98,15 +111,21 @@
     "import/no-relative-parent-imports": "off", // a test imports the program from ../src
     "import/prefer-default-export": "off", // asks for the default export that import/no-default-export bans
 
-    // promise
+    // ────────────────────────────────────────────────────────────────────────
+    // PROMISES (promise)
+    // ────────────────────────────────────────────────────────────────────────
     "promise/avoid-new": "off", // effecttsgo/new-promise reports the same code
     "promise/prefer-await-to-callbacks": "off", // takes Effect.catch((error) => ...) for a Node callback
     "promise/prefer-await-to-then": "off", // takes Effect.catch(...) for the "catch" of a promise
 
-    // node
+    // ────────────────────────────────────────────────────────────────────────
+    // NODE API (node)
+    // ────────────────────────────────────────────────────────────────────────
     "node/no-process-env": "off", // effecttsgo/process-env reports the same code
 
-    // oxc
+    // ────────────────────────────────────────────────────────────────────────
+    // OXLINT (oxc)
+    // ────────────────────────────────────────────────────────────────────────
     "oxc/no-async-await": "off", // effecttsgo/async-function bans each async function
     "oxc/no-optional-chaining": "off", // for old runtimes: Bun has "?."
     "oxc/no-rest-spread-properties": "off" // bans the spread that eslint/prefer-object-spread asks for
