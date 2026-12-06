@@ -13,7 +13,7 @@
     "pedantic": "error",
     "style": "error",
     "restriction": "error",
-    "nursery": "off"
+    "nursery": "error"
   },
   "rules": {
     // ────────────────────────────────────────────────────────────────────────
@@ -79,6 +79,8 @@
     "eslint/no-ternary": "off",
     // Reports the same code as typescript/only-throw-error.
     "eslint/no-throw-literal": "off",
+    // The type check reports a name that is not defined, and it knows the globals of Bun.
+    "eslint/no-undef": "off",
     // Reports the same code as typescript/prefer-promise-reject-errors.
     "eslint/prefer-promise-reject-errors": "off",
     // Reports the same code as effecttsgo/async-function.
