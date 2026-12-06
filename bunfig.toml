@@ -5,6 +5,9 @@ exact = true
 linker = "isolated"
 # A package that is absent is an error. Bun does not download it at run time.
 auto = "disable"
+# Bun installs only a version that is at least seven days old, as the cooldown of Dependabot does.
+# A project from the template has no Dependabot, so this file keeps the delay.
+minimumReleaseAge = "7d"
 
 [test]
 # The order of the tests changes with each run, so no test can need a different test.
