@@ -32,7 +32,7 @@ treeView-beta
     bun.lock ## exact versions
     %% Bun configuration: https://bun.com/docs/runtime/bunfig
     %% bun fmt: https://bun.com/docs/format
-    bunfig.toml ## exact installs, isolated linker, no auto-install, random test order, coverage threshold, format options
+    bunfig.toml ## exact installs, isolated linker, no auto-install, seven-day release delay, random test order, coverage threshold, format options
     %% knip: https://knip.dev/reference/configuration
     knip.jsonc ## each file, export and package must have a use
     package.json ## check: bun fmt --check, bun check --no-script, oxlint, knip, bun test; prepare: patches Oxlint with the Effect rules
