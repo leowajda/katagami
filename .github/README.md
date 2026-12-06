@@ -13,7 +13,7 @@
 <br>
 <br>
 
-[Bun] template for [Effect] programs that agents write. Each check runs at its strictest setting: each [Oxlint] [category] except `nursery` is an error, so a rule that a new [Oxlint] version adds is on from its first day. [Effect] comes first: a general rule that reports correct [Effect] code is off. Each function has a written return type, the code has no comments, and each line that a test loads must run ([coverage]).
+[Bun] template for [Effect] programs that agents write. Types, rules, dead code and tests at their strictest; [Effect] first.
 
 ```sh
 bun create leowajda/katagami my-program
@@ -66,7 +66,6 @@ it.effect("writes the greeting to the console", () =>
 [`TestClock`]: https://effect.website/docs/v4/api/effect/testing/TestClock
 [`TestConsole`]: https://effect.website/docs/v4/api/effect/testing/TestConsole
 [Oxlint]: https://oxc.rs/docs/guide/usage/linter
-[category]: https://oxc.rs/docs/guide/usage/linter/config.html
 [`typescript/explicit-function-return-type`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-function-return-type.html
 [`eslint/no-warning-comments`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-warning-comments.html
 [TypeScript 7]: https://github.com/microsoft/typescript-go
