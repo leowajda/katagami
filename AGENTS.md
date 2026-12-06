@@ -19,7 +19,7 @@ treeView-beta
         lib/
             effect.ts ## it.effect (TestClock, TestConsole), it.live (real services), tester(layer) (new layer for each test)
             effect.test.ts ## tests of the helper
-        Hello.test.ts ## example test of a service
+        Hello.test.ts ## example tests of a service: one example, one property
     .gitignore
     %% Oxlint configuration: https://oxc.rs/docs/guide/usage/linter/config.html
     %% Oxlint rules: https://oxc.rs/docs/guide/usage/linter/rules.html
@@ -63,4 +63,5 @@ treeView-beta
 - **Platform:** `Effect.log` or `Console`, `Clock` or `DateTime`, `Config`, `HttpClient`, `FileSystem`. No `console`, `Date`, `process.env`, `fetch`, `node:fs`, `async`, `Promise`.
 - **Bun:** `bun test`, `bun check`, `bun fmt`, `bun add`. Bun APIs only through `@effect/platform-bun`.
 - **Tests:** `it.effect` from `test/lib/effect.ts`. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
+- **Properties:** `Arbitrary.checkEffect(Arbitrary.schema(S), property)`, then `expect(Arbitrary.formatCheckFailure(result)).toBeUndefined()`. Use it for each Schema and each pure rule.
 - **Unstable API:** `allowedUnstableApis` in `tsconfig.json` lists each unstable Effect API in use. Add one entry for each API, and tell the person.
