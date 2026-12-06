@@ -5,16 +5,12 @@ on:
     branches: [master]
   pull_request:
 
-# A job gets no permission that it does not name.
 permissions: {}
 
-# A new push stops the run of the push before it.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# This workflow is for the template only. A project from "bun create" does not
-# get it (see .gitattributes).
 jobs:
   create:
     runs-on: ubuntu-latest
@@ -22,13 +18,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
-          # The job does not push, so the token does not stay in the folder.
           persist-credentials: false
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - uses: oven-sh/setup-bun@v2.2.0
         with:
-          # The Bun version is the one that "packageManager" names.
           bun-version-file: package.json
       - name: Make the files that a project from GitHub gets
         run: mkdir "$RUNNER_TEMP/template" && git archive HEAD | tar -x -C "$RUNNER_TEMP/template"
