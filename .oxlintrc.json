@@ -48,12 +48,41 @@
 
     // Array<A> and ReadonlyArray<A>, the form of the Effect code base.
     "typescript/array-type": ["error", { "default": "generic", "readonly": "generic" }],
+    // No type assertion: a value gets its type from a Schema decode. as const stays legal.
+    "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }],
     // A member is public with no word, so the word public is banned.
     "typescript/explicit-member-accessibility": ["error", { "accessibility": "no-public" }],
     // Permits interface User extends Schema.Schema.Type<typeof User> {}, which names an inferred type.
     "typescript/no-empty-object-type": ["error", { "allowInterfaces": "with-single-extends" }],
     // Permits declare namespace, which holds only types.
     "typescript/no-namespace": ["error", { "allowDeclarations": true }],
+    // A Promise is only a value at the edge, and Effect.tryPromise takes it without a written type.
+    "typescript/no-restricted-types": ["error", { "types": { "Promise": { "message": "Use Effect." } } }],
+    // Both sides of + have the same type: no number joins a string.
+    "typescript/restrict-plus-operands": [
+      "error",
+      {
+        "allowAny": false,
+        "allowBoolean": false,
+        "allowNullish": false,
+        "allowNumberAndString": false,
+        "allowRegExp": false
+      }
+    ],
+    // A template takes a string or a number. An error or an object goes through its own format.
+    "typescript/restrict-template-expressions": [
+      "error",
+      {
+        "allow": [],
+        "allowAny": false,
+        "allowArray": false,
+        "allowBoolean": false,
+        "allowNever": false,
+        "allowNullish": false,
+        "allowNumber": true,
+        "allowRegExp": false
+      }
+    ],
 
     // ────────────────────────────────────────────────────────────────────────
     // JAVASCRIPT (eslint)
@@ -90,16 +119,52 @@
     // The key order of a Schema.Struct is the field order of the encoded value.
     "eslint/sort-keys": "off",
 
+    // At most 8 paths through a function, against the default of 20.
+    "eslint/complexity": ["error", { "max": 8 }],
     // The generator of Effect.gen or Effect.fn has no name.
     "eslint/func-names": ["error", "always", { "generators": "never" }],
     // Permits _, a type parameter such as A, E or R, and property names, which the data gives.
     "eslint/id-length": ["error", { "exceptions": ["_"], "exceptionPatterns": ["^[A-Z]$"], "properties": "never" }],
+    // At most two nested blocks, against the default of 4.
+    "eslint/max-depth": ["error", { "max": 2 }],
+    // At most 150 lines in a file, against the default of 300.
+    "eslint/max-lines": ["error", { "max": 150 }],
+    // At most 40 lines in a function, against the default of 50.
+    "eslint/max-lines-per-function": ["error", { "max": 40 }],
+    // At most four nested callbacks, against the default of 10.
+    "eslint/max-nested-callbacks": ["error", { "max": 4 }],
+    // At most 8 statements in a function, against the default of 10.
+    "eslint/max-statements": ["error", { "max": 8 }],
     // Schema.Struct(...) is a call of a capitalized name with no new.
     "eslint/new-cap": ["error", { "capIsNew": false }],
     // Also reports a change to a property of a parameter.
     "eslint/no-param-reassign": ["error", { "props": true }],
+    // Bun APIs only through @effect/platform-bun. No Effect rule reports these globals.
+    "eslint/no-restricted-globals": [
+      "error",
+      { "name": "Bun", "message": "Use @effect/platform-bun." },
+      { "name": "Buffer", "message": "Use Uint8Array." },
+      { "name": "performance", "message": "Use Clock." }
+    ],
+    // Bun modules only through @effect/platform-bun, except the test runner. No package that Effect replaces.
+    "eslint/no-restricted-imports": [
+      "error",
+      {
+        "patterns": [{ "group": ["bun:*", "!bun:test"], "message": "Use @effect/platform-bun." }],
+        "paths": [
+          { "name": "axios", "message": "Use HttpClient from effect/http." },
+          { "name": "fp-ts", "message": "Use Effect." },
+          { "name": "lodash", "message": "Use Array, Record and String from effect." },
+          { "name": "neverthrow", "message": "Use Effect." },
+          { "name": "vitest", "message": "Use bun:test and test/lib/effect.ts." },
+          { "name": "zod", "message": "Use Schema from effect." }
+        ]
+      }
+    ],
     // Permits _tag, the discriminant of each tagged value in Effect.
     "eslint/no-underscore-dangle": ["error", { "allow": ["_tag"] }],
+    // Also reports a loop condition in a ternary that the loop never changes.
+    "eslint/no-unmodified-loop-condition": ["error", { "checkConditionalExpressions": true }],
     // Permits a later class or constant in a function body: Schema.suspend(() => File).
     "eslint/no-use-before-define": ["error", { "classes": false, "variables": false }],
     // The empty term matches each comment, so the code has no comments.
@@ -121,7 +186,7 @@
     "unicorn/no-array-for-each": "off",
     // In Array.map(users, format) of Effect, the second argument is the function, not this.
     "unicorn/no-array-method-this-argument": "off",
-    // Array.reduce of Effect is the fold in a pipe.
+    // Reports the same code as effecttsgo/prefer-effect-array.
     "unicorn/no-array-reduce": "off",
     // Reports the same code as eslint/no-nested-ternary.
     "unicorn/no-nested-ternary": "off",
@@ -156,6 +221,8 @@
 
     // A relative import names the file with its extension: ./Hello.ts. A package import has none.
     "import/extensions": ["error", "always", { "ignorePackages": true }],
+    // At most 8 imported modules in a file, against the default of 10.
+    "import/max-dependencies": ["error", { "max": 8 }],
 
     // ────────────────────────────────────────────────────────────────────────
     // PROMISES (promise)
