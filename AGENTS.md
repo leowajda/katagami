@@ -20,15 +20,13 @@ treeView-beta
             effect.ts ## it.effect (TestClock, TestConsole), it.live (real services), tester(layer) (new layer for each test)
             effect.test.ts ## tests of the helper
         Hello.test.ts ## example test of a service
-    %% GitHub Actions: https://docs.github.com/actions
-    %% Dependabot: https://docs.github.com/code-security/dependabot
-    .github/ ## CI: bun ci, bun audit, bun check; Dependabot updates
     .gitignore
     %% Oxlint configuration: https://oxc.rs/docs/guide/usage/linter/config.html
     %% Oxlint rules: https://oxc.rs/docs/guide/usage/linter/rules.html
     %% Effect rules: https://github.com/Effect-TS/tsgo/tree/main/docs/rules
     .oxlintrc.json ## each category on; each entry is an exception, its reason in the comment above
     AGENTS.md
+    CLAUDE.md ## link to AGENTS.md
     LICENSE.md ## AGPL-3.0
     README.md ## commands
     bun.lock ## exact versions
