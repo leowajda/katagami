@@ -28,6 +28,21 @@ jobs:
       - run: bun ci
       - run: bun audit
       - run: bun check
+  commits:
+    if: github.repository == 'leowajda/katagami' && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: wagoid/commitlint-github-action@v6.2.1
+        with:
+          configFile: .github/commitlint.yml
   workflows:
     if: github.repository == 'leowajda/katagami'
     runs-on: ubuntu-latest
