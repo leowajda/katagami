@@ -152,6 +152,9 @@
     // Asks for the opposite of import/no-default-export.
     "import/prefer-default-export": "off",
 
+    // A relative import names the file with its extension: ./Hello.ts. A package import has none.
+    "import/extensions": ["error", "always", { "ignorePackages": true }],
+
     // ────────────────────────────────────────────────────────────────────────
     // PROMISES (promise)
     // ────────────────────────────────────────────────────────────────────────

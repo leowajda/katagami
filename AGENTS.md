@@ -53,7 +53,7 @@ treeView-beta
 
 ## Forms
 
-- **Imports:** `import { Effect } from "effect"`. Each `import type` on its own line.
+- **Imports:** `import { Effect } from "effect"`. Each `import type` on its own line. A relative import names the file with its extension: `./Hello.ts`.
 - **Functions:** `Effect.fn("name")(function* (): Effect.fn.Return<A, E, R> { ... })`. No rule checks the return type of the generator: write it.
 - **Return types:** on each function.
 - **Comments:** none in code. The name carries the meaning.
