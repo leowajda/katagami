@@ -94,7 +94,7 @@
     "eslint/capitalized-comments": "off",
     // A service, its Schema classes and its errors are classes in one module.
     "eslint/max-classes-per-file": "off",
-    // Reports the same code as effecttsgo/global-console.
+    // Reports the same code as effecttsgo/global-console, and as effecttsgo/global-console-in-effect in Effect code.
     "eslint/no-console": "off",
     // Asks for the opposite of import/consistent-type-specifier-style.
     "eslint/no-duplicate-imports": "off",
@@ -239,7 +239,7 @@
     // NODE API (node)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as effecttsgo/process-env.
+    // Reports the same code as effecttsgo/process-env, and as effecttsgo/process-env-in-effect in Effect code.
     "node/no-process-env": "off",
 
     // ────────────────────────────────────────────────────────────────────────
