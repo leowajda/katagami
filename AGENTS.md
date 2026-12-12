@@ -67,7 +67,7 @@ treeView-beta
 - **Import graph:** `bun rev-dep imported-by --file src/Hello.ts` lists the files that import a file. `bun rev-dep files --entry-point src/main.ts` lists the files that an entry point loads. Start rev-dep only with `bun rev-dep`: that script turns its telemetry off.
 - **Platform:** `Effect.log` or `Console`, `Clock` or `DateTime`, `Config`, `HttpClient`, `FileSystem`. No `console`, `Date`, `process.env`, `fetch`, `node:fs`, `async`, `Promise`.
 - **Bun:** `bun test`, `bun check`, `bun fmt`, `bun add`. Bun APIs only through `@effect/platform-bun`.
-- **Tests:** `it.effect` from `test/lib/effect.ts`. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
+- **Tests:** `it.effect` from `test/lib/effect.ts`. A test with no `expect` fails. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
 - **Properties:** `Arbitrary.checkEffect(Arbitrary.schema(S), property)`, then `expect(Arbitrary.formatCheckFailure(result)).toBeUndefined()`. Use it for each Schema and each pure rule.
 - **Simulation:** a model test in `test/sim/` for each service with state that two fibers can change. `bun test` runs one fiber order and can miss a race; `bun run sim` runs many. The test keeps a small model in `state`, and `check` compares the service with it.
   - Run `bun run sim` after each change to such a service: `bun check` does not run it.
