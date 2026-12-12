@@ -17,7 +17,9 @@
       "orphanFilesDetection": [
         true,
         // A file in src that only the tests import is dead code too.
-        { "graphExclude": ["test/**"] }
+        { "graphExclude": ["test/**"] },
+        // A file in src that no test loads is an error: the coverage does not count it. A type import loads no file.
+        { "graphExclude": ["src/main.ts"], "ignoreTypeImports": true }
       ],
       // The program is not a library: an export that no file uses is dead code, also in an entry point.
       "unusedExportsDetection": {
