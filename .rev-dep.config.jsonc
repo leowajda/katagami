@@ -1,0 +1,61 @@
+{
+  "$schema": "https://github.com/jayu/rev-dep/blob/master/config-schema/2.2.schema.json?raw=true",
+  "configVersion": "2.2",
+  // A check that finds no file is an error.
+  "failOnEmptyWorkspace": true,
+  "workspaces": [
+    {
+      "path": ".",
+      "prodEntryPoints": ["src/main.ts"],
+      "devEntryPoints": ["test/**/*.test.ts"],
+
+      // ────────────────────────────────────────────────────────────────────────
+      // DEAD CODE
+      // ────────────────────────────────────────────────────────────────────────
+
+      // Each file has a path from an entry point.
+      "orphanFilesDetection": [
+        true,
+        // A file in src that only the tests import is dead code too.
+        { "graphExclude": ["test/**"] }
+      ],
+      // The program is not a library: an export that no file uses is dead code, also in an entry point.
+      "unusedExportsDetection": { "validEntryPoints": [] },
+      // The same code in two places is one function.
+      "duplicatedCodeDetection": true,
+
+      // ────────────────────────────────────────────────────────────────────────
+      // PACKAGES
+      // ────────────────────────────────────────────────────────────────────────
+
+      "unusedNodeModulesDetection": {
+        // A package that a script runs is in use.
+        "pkgJsonFieldsWithBinaries": ["scripts"],
+        // Oxlint starts oxlint-tsgolint, and "bun check" starts typescript. No file names them.
+        "excludeModules": ["oxlint-tsgolint", "typescript"]
+      },
+      "missingNodeModulesDetection": true,
+      // The program imports no package from devDependencies.
+      "devDepsUsageOnProdDetection": true,
+
+      // ────────────────────────────────────────────────────────────────────────
+      // ARCHITECTURE
+      // ────────────────────────────────────────────────────────────────────────
+
+      // A cycle of type imports is a cycle too.
+      "circularImportsDetection": true,
+      // An import with a computed path passes each check in this file, so it is an error.
+      "unresolvedImportsDetection": { "reportNonLiteralImports": true },
+      // These rules are correct for each program. A project adds the boundaries between its own parts here.
+      "moduleBoundaries": [
+        { "name": "The program does not import the tests", "pattern": "src/**", "deny": ["test/**"] },
+        { "name": "No file imports an entry point", "pattern": "**", "deny": ["src/main.ts", "test/**/*.test.ts"] }
+      ],
+      // Only the entry point and the tests know the platform. A service asks for an Effect service.
+      "restrictedDirectImportersDetection": {
+        "modules": ["@effect/platform-*"],
+        "allowImporters": ["src/main.ts", "test/**"]
+      }
+    }
+  ]
+}

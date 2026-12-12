@@ -13,19 +13,19 @@
 <br>
 <br>
 
-[Bun] template for [Effect] programs that agents write. Types, rules, dead code and tests at their strictest; [Effect] first.
+[Bun] template for [Effect] programs that agents write. Types, rules, architecture, dead code and tests at their strictest; [Effect] first.
 
 ```sh
 bun create leowajda/katagami my-program
 ```
 
-| Check     | Tool                                                     | Configuration                                                   |
-| --------- | -------------------------------------------------------- | --------------------------------------------------------------- |
-| Format    | [`bun fmt`]                                              | `[fmt]` in [`bunfig.toml`](../bunfig.toml)                      |
-| Types     | `bun check`, the type check of [Bun] with [TypeScript 7] | [`tsconfig.json`](../tsconfig.json)                             |
-| Rules     | [Oxlint]                                                 | [`.oxlintrc.json`](../.oxlintrc.json)                           |
-| Dead code | [knip]                                                   | [`knip.jsonc`](../knip.jsonc)                                   |
-| Tests     | [`bun test`]                                             | `[test]` in [`bunfig.toml`](../bunfig.toml), [`test/`](../test) |
+| Check                      | Tool                                                     | Configuration                                                   |
+| -------------------------- | -------------------------------------------------------- | --------------------------------------------------------------- |
+| Format                     | [`bun fmt`]                                              | `[fmt]` in [`bunfig.toml`](../bunfig.toml)                      |
+| Types                      | `bun check`, the type check of [Bun] with [TypeScript 7] | [`tsconfig.json`](../tsconfig.json)                             |
+| Rules                      | [Oxlint]                                                 | [`.oxlintrc.json`](../.oxlintrc.json)                           |
+| Dead code and architecture | [rev-dep]                                                | [`.rev-dep.config.jsonc`](../.rev-dep.config.jsonc)             |
+| Tests                      | [`bun test`]                                             | `[test]` in [`bunfig.toml`](../bunfig.toml), [`test/`](../test) |
 
 ## Tests
 
@@ -69,5 +69,5 @@ it.effect("writes the greeting to the console", () =>
 [`typescript/explicit-function-return-type`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-function-return-type.html
 [`eslint/no-warning-comments`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-warning-comments.html
 [TypeScript 7]: https://github.com/microsoft/typescript-go
-[knip]: https://knip.dev
+[rev-dep]: https://rev-dep.com
 [Vitest]: https://vitest.dev
