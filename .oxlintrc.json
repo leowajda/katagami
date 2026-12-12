@@ -227,8 +227,8 @@
 
     // A relative import names the file with its extension: ./Hello.ts. A package import has none.
     "import/extensions": ["error", "always", { "ignorePackages": true }],
-    // At most 8 imported modules in a file, against the default of 10.
-    "import/max-dependencies": ["error", { "max": 8 }],
+    // At most 8 imported modules in a file, against the default of 10. A type import disappears at run time, so it does not count.
+    "import/max-dependencies": ["error", { "max": 8, "ignoreTypeImports": true }],
 
     // ────────────────────────────────────────────────────────────────────────
     // PROMISES (promise)
