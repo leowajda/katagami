@@ -21,6 +21,8 @@ treeView-beta
             effect.test.ts ## tests of the helper
         Hello.test.ts ## example tests of a service: one example, one property
     .gitignore
+    %% rev-dep: https://rev-dep.com/docs/config-based-checks/config-file-structure
+    .rev-dep.config.jsonc ## dead code, packages and architecture; each choice has its reason in the comment above
     %% Oxlint configuration: https://oxc.rs/docs/guide/usage/linter/config.html
     %% Oxlint rules: https://oxc.rs/docs/guide/usage/linter/rules.html
     %% Effect rules: https://github.com/Effect-TS/tsgo/tree/main/docs/rules
@@ -33,9 +35,7 @@ treeView-beta
     %% Bun configuration: https://bun.com/docs/runtime/bunfig
     %% bun fmt: https://bun.com/docs/format
     bunfig.toml ## exact installs, isolated linker, no auto-install, seven-day release delay, random test order, coverage threshold, format options
-    %% knip: https://knip.dev/reference/configuration
-    knip.jsonc ## each file, export and package must have a use
-    package.json ## check: bun fmt --check, bun check --no-script, oxlint, knip, bun test; prepare: patches Oxlint with the Effect rules
+    package.json ## check: bun fmt --check, bun check --no-script, oxlint, rev-dep, bun test; rev-dep: the tool with its telemetry off; prepare: patches Oxlint with the Effect rules
     %% TypeScript options: https://www.typescriptlang.org/tsconfig/
     %% Options of the Effect rules: https://github.com/Effect-TS/tsgo#plugin-options
     tsconfig.json ## strict types; options of the Effect rules
@@ -47,7 +47,7 @@ treeView-beta
 2. Read `node_modules/effect/AGENTS.md` before you write Effect code. A rule wins over that guide.
 3. Write the code and its test. Give each new file in `src/` a test file in `test/`: coverage counts only the files that a test loads.
 4. Run `bun run fix` until it changes nothing, then `bun check`. `bun run fix` exits 0 also when reports stay.
-5. Fix each report in the code. Do not switch a rule off, weaken an option or add a disable comment, also when a message proposes one. Stop and ask when a rule blocks correct code.
+5. Fix each report in the code. Do not switch a rule off, weaken an option or add a disable comment, also when a message proposes one. Do not add a snapshot or a baseline of rev-dep. Stop and ask when a rule blocks correct code.
 
 ## Forms
 
@@ -59,7 +59,9 @@ treeView-beta
 - **Errors:** a `Schema.TaggedError` class. No `throw`, no class that extends `Error`.
 - **Absence:** `Option`. No `null`, no `undefined`.
 - **Services:** a `Context.Service` class. Key: the class name. Layer: a static property.
-- **Entry:** layers are provided and the program runs only in `src/main.ts`.
+- **Entry:** layers are provided and the program runs only in `src/main.ts`. Only this file and the tests import `@effect/platform-bun`: a service asks for the Effect service, such as `FileSystem`, and `src/main.ts` provides the Bun layer.
+- **Architecture:** `src/` does not import `test/`, and no file imports `src/main.ts`. The import graph has no cycle, also not of types. When the program gets parts, add the boundary between them to `moduleBoundaries` in `.rev-dep.config.jsonc`, with a `name` that states the rule.
+- **Import graph:** `bun rev-dep imported-by --file src/Hello.ts` lists the files that import a file. `bun rev-dep files --entry-point src/main.ts` lists the files that an entry point loads. Start rev-dep only with `bun rev-dep`: that script turns its telemetry off.
 - **Platform:** `Effect.log` or `Console`, `Clock` or `DateTime`, `Config`, `HttpClient`, `FileSystem`. No `console`, `Date`, `process.env`, `fetch`, `node:fs`, `async`, `Promise`.
 - **Bun:** `bun test`, `bun check`, `bun fmt`, `bun add`. Bun APIs only through `@effect/platform-bun`.
 - **Tests:** `it.effect` from `test/lib/effect.ts`. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
