@@ -26,6 +26,8 @@
     "effecttsgo/missing-pipeable-signature": "off",
     // Replaced by effecttsgo/global-json.
     "effecttsgo/prefer-schema-over-json": "off",
+    // Half of Effect 4 is unstable, also its Bun runtime and its test services. The exact versions in package.json keep it fixed.
+    "effecttsgo/unstable-api-usage": "off",
 
     // ────────────────────────────────────────────────────────────────────────
     // TYPESCRIPT (typescript)
