@@ -6,7 +6,7 @@
   "scripts": {
     "start": "bun src/main.ts",
     "check": "bun fmt --check && bun check --no-script && oxlint && bun rev-dep config run --lint-config --list-all-issues && bun test",
-    "fix": "oxlint --fix; bun fmt",
+    "fix": "oxlint --fix --fix-suggestions; bun fmt",
     "rev-dep": "REV_DEP_TELEMETRY_OFF=true rev-dep",
     "prepare": "effect-tsgo patch --oxlint"
   },
