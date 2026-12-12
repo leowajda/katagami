@@ -44,6 +44,10 @@ it.effect("writes the greeting to the console", () =>
 )
 ```
 
+## Simulation
+
+`bun run sim` runs the model tests in [`test/sim/`](../test/sim) with [tear]. It starts the calls to a service together and changes the order of the fibers in each of 1000 runs, so it finds a race that one fiber order hides. A failure prints a token that repeats the run.
+
 ## To do
 
 - [ ] Report data that has no [Schema]. Today a plain `interface` for the data of the program gets no report.
@@ -70,4 +74,5 @@ it.effect("writes the greeting to the console", () =>
 [`eslint/no-warning-comments`]: https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-warning-comments.html
 [TypeScript 7]: https://github.com/microsoft/typescript-go
 [rev-dep]: https://rev-dep.com
+[tear]: https://github.com/anomalyco/tear
 [Vitest]: https://vitest.dev

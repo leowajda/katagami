@@ -258,5 +258,16 @@
     "oxc/no-optional-chaining": "off",
     // Asks for the opposite of eslint/prefer-object-spread.
     "oxc/no-rest-spread-properties": "off"
-  }
+  },
+  "overrides": [
+    {
+      "files": ["test/sim/**/*.tear.ts"],
+      "rules": {
+        // tear reads the default export of each *.tear.ts file.
+        "import/no-default-export": "off",
+        // A tear test changes the state of its model in the hooks that get it as a parameter.
+        "eslint/no-param-reassign": "off"
+      }
+    }
+  ]
 }
