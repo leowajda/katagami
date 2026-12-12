@@ -6,6 +6,6 @@ An [Effect](https://effect.website) program for [Bun](https://bun.com), made fro
 | ------------- | ------------------------------------------------------------------------------------------------ |
 | `bun start`   | Runs `src/main.ts`                                                                               |
 | `bun check`   | Checks the format, the types, the rules, the dead code and the architecture, then runs the tests |
-| `bun run fix` | Applies the safe fixes of Oxlint, then formats                                                   |
+| `bun run fix` | Applies the fixes and the suggestions of Oxlint, then formats                                    |
 
 `AGENTS.md` describes the structure and the rules of the code. `.oxlintrc.json` gives the reason for each rule exception.
