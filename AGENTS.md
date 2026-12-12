@@ -54,11 +54,13 @@ treeView-beta
 
 ## Forms
 
+No rule checks these, so check them yourself: a `throw`, the return type and the name of an `Effect.fn`, `undefined` in a type, an error that is a plain string, data with no Schema, and an identifier with no brand.
+
 - **Imports:** `import { Effect } from "effect"`. Each `import type` on its own line. A relative import names the file with its extension: `./Hello.ts`.
-- **Functions:** `Effect.fn("name")(function* (): Effect.fn.Return<A, E, R> { ... })`. No rule checks the return type of the generator: write it.
+- **Functions:** `Effect.fn("name")(function* (): Effect.fn.Return<A, E, R> { ... })`.
 - **Return types:** on each function.
 - **Comments:** none in code. The name carries the meaning.
-- **Data:** a Schema for each value that enters or leaves the program, a brand for each identifier. No rule checks this.
+- **Data:** a Schema for each value that enters or leaves the program, a brand for each identifier.
 - **Errors:** a `Schema.TaggedError` class. No `throw`, no class that extends `Error`.
 - **Absence:** `Option`. No `null`, no `undefined`.
 - **Services:** a `Context.Service` class. Key: the class name. Layer: a static property.
