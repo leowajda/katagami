@@ -48,7 +48,7 @@ treeView-beta
 
 1. Run `bun install` first. Its `prepare` script patches Oxlint with the Effect rules; without it, Oxlint stops with `Unknown plugin: 'effecttsgo'`.
 2. Read `node_modules/effect/AGENTS.md` before you write Effect code. A rule wins over that guide.
-3. Write the code and its test. Give each new file in `src/` a test file in `test/`: coverage counts only the files that a test loads.
+3. Write the code and its test. Each file in `src/` except `main.ts` needs a test that loads it: without one, rev-dep reports it as an orphan file.
 4. Run `bun run fix` until it changes nothing, then `bun check`. `bun run fix` exits 0 also when reports stay. Do not use `--fix-suggestions`: it can replace a typed error with a `TODO`.
 5. Fix each report in the code. Do not switch a rule off, weaken an option or add a disable comment, also when a message proposes one. Do not add a snapshot or a baseline of rev-dep. Stop and ask when a rule blocks correct code.
 
