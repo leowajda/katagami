@@ -28,6 +28,7 @@ jobs:
       - run: bun ci
       - run: bun audit
       - run: bun check
+      - run: bun run sim
   commits:
     if: github.repository == 'leowajda/katagami' && github.event_name == 'pull_request'
     runs-on: ubuntu-latest

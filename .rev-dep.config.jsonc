@@ -7,7 +7,7 @@
     {
       "path": ".",
       "prodEntryPoints": ["src/main.ts"],
-      "devEntryPoints": ["test/**/*.test.ts"],
+      "devEntryPoints": ["test/**/*.test.ts", "test/sim/**/*.tear.ts"],
 
       // ────────────────────────────────────────────────────────────────────────
       // DEAD CODE
@@ -20,7 +20,11 @@
         { "graphExclude": ["test/**"] }
       ],
       // The program is not a library: an export that no file uses is dead code, also in an entry point.
-      "unusedExportsDetection": { "validEntryPoints": [] },
+      "unusedExportsDetection": {
+        "validEntryPoints": [],
+        // tear reads the default export of each *.tear.ts file.
+        "ignore": { "test/sim/**/*.tear.ts": "default" }
+      },
       // The same code in two places is one function.
       "duplicatedCodeDetection": true,
 
@@ -49,7 +53,11 @@
       // These rules are correct for each program. A project adds the boundaries between its own parts here.
       "moduleBoundaries": [
         { "name": "The program does not import the tests", "pattern": "src/**", "deny": ["test/**"] },
-        { "name": "No file imports an entry point", "pattern": "**", "deny": ["src/main.ts", "test/**/*.test.ts"] }
+        {
+          "name": "No file imports an entry point",
+          "pattern": "**",
+          "deny": ["src/main.ts", "test/**/*.test.ts", "test/sim/**/*.tear.ts"]
+        }
       ],
       // Only the entry point and the tests know the platform. A service asks for an Effect service.
       "restrictedDirectImportersDetection": {

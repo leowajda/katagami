@@ -19,6 +19,9 @@ treeView-beta
         lib/
             effect.ts ## it.effect (TestClock, TestConsole), it.live (real services), tester(layer) (new layer for each test)
             effect.test.ts ## tests of the helper
+        %% tear: https://github.com/anomalyco/tear
+        sim/ ## tests of bun run sim, not part of bun check
+            Hello.tear.ts ## example model test of a service: tear starts the calls together and changes the order of the fibers
         Hello.test.ts ## example tests of a service: one example, one property
     .gitignore
     %% rev-dep: https://rev-dep.com/docs/config-based-checks/config-file-structure
@@ -35,7 +38,7 @@ treeView-beta
     %% Bun configuration: https://bun.com/docs/runtime/bunfig
     %% bun fmt: https://bun.com/docs/format
     bunfig.toml ## exact installs, isolated linker, no auto-install, seven-day release delay, random test order, coverage threshold, format options
-    package.json ## check: bun fmt --check, bun check --no-script, oxlint, rev-dep, bun test; rev-dep: the tool with its telemetry off; prepare: patches Oxlint with the Effect rules
+    package.json ## check: bun fmt --check, bun check --no-script, oxlint, rev-dep, bun test; sim: tear, 1000 random runs of each model test; rev-dep: the tool with its telemetry off; prepare: patches Oxlint with the Effect rules
     %% TypeScript options: https://www.typescriptlang.org/tsconfig/
     %% Options of the Effect rules: https://github.com/Effect-TS/tsgo#plugin-options
     tsconfig.json ## strict types; options of the Effect rules
@@ -66,3 +69,7 @@ treeView-beta
 - **Bun:** `bun test`, `bun check`, `bun fmt`, `bun add`. Bun APIs only through `@effect/platform-bun`.
 - **Tests:** `it.effect` from `test/lib/effect.ts`. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
 - **Properties:** `Arbitrary.checkEffect(Arbitrary.schema(S), property)`, then `expect(Arbitrary.formatCheckFailure(result)).toBeUndefined()`. Use it for each Schema and each pure rule.
+- **Simulation:** a model test in `test/sim/` for each service with state that two fibers can change. `bun test` runs one fiber order and can miss a race; `bun run sim` runs many. The test keeps a small model in `state`, and `check` compares the service with it.
+  - Run `bun run sim` after each change to such a service: `bun check` does not run it.
+  - A failure prints a command with a `--replay` token, which repeats the run. Start it with `bun` in front, and run it again after the correction.
+  - Generate text with `g.ascii()` or `g.alphanumeric()`. `g.string()` can give the character U+2028, which stops tear 0.2.0.
