@@ -154,6 +154,7 @@
       {
         "patterns": [{ "group": ["bun:*", "!bun:test"], "message": "Use @effect/platform-bun." }],
         "paths": [
+          { "name": "bun", "message": "Use @effect/platform-bun." },
           { "name": "axios", "message": "Use HttpClient from effect/http." },
           { "name": "fp-ts", "message": "Use Effect." },
           { "name": "lodash", "message": "Use Array, Record and String from effect." },
