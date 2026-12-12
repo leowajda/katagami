@@ -62,7 +62,7 @@ treeView-beta
 - **Errors:** a `Schema.TaggedError` class. No `throw`, no class that extends `Error`.
 - **Absence:** `Option`. No `null`, no `undefined`.
 - **Services:** a `Context.Service` class. Key: the class name. Layer: a static property.
-- **Entry:** layers are provided and the program runs only in `src/main.ts`. Only this file and the tests import `@effect/platform-bun`: a service asks for the Effect service, such as `FileSystem`, and `src/main.ts` provides the Bun layer.
+- **Entry:** layers are provided and the program runs only in `src/main.ts`. Only this file and the tests import `@effect/platform-bun`: a service asks for the Effect service, such as `FileSystem`, and `src/main.ts` provides the Bun layer. Only the tests import `bun:test` and `effect/testing`.
 - **Architecture:** `src/` does not import `test/`, and no file imports `src/main.ts`. The import graph has no cycle, also not of types. When the program gets parts, add the boundary between them to `moduleBoundaries` in `.rev-dep.config.jsonc`, with a `name` that states the rule.
 - **Import graph:** `bun rev-dep imported-by --file src/Hello.ts` lists the files that import a file. `bun rev-dep files --entry-point src/main.ts` lists the files that an entry point loads. Start rev-dep only with `bun rev-dep`: that script turns its telemetry off.
 - **Platform:** `Effect.log` or `Console`, `Clock` or `DateTime`, `Config`, `HttpClient`, `FileSystem`. No `console`, `Date`, `process.env`, `fetch`, `node:fs`, `async`, `Promise`.

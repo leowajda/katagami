@@ -7,7 +7,7 @@
     {
       "path": ".",
       "prodEntryPoints": ["src/main.ts"],
-      "devEntryPoints": ["test/**/*.test.ts", "test/sim/**/*.tear.ts"],
+      "devEntryPoints": ["test/**/*.{test,tear}.ts"],
 
       // ────────────────────────────────────────────────────────────────────────
       // DEAD CODE
@@ -23,7 +23,7 @@
       "unusedExportsDetection": {
         "validEntryPoints": [],
         // tear reads the default export of each *.tear.ts file.
-        "ignore": { "test/sim/**/*.tear.ts": "default" }
+        "ignore": { "test/**/*.{test,tear}.ts": "default" }
       },
       // The same code in two places is one function.
       "duplicatedCodeDetection": true,
@@ -56,14 +56,16 @@
         {
           "name": "No file imports an entry point",
           "pattern": "**",
-          "deny": ["src/main.ts", "test/**/*.test.ts", "test/sim/**/*.tear.ts"]
+          "deny": ["src/main.ts", "test/**/*.{test,tear}.ts"]
         }
       ],
-      // Only the entry point and the tests know the platform. A service asks for an Effect service.
-      "restrictedDirectImportersDetection": {
-        "modules": ["@effect/platform-*"],
-        "allowImporters": ["src/main.ts", "test/**"]
-      }
+      // Oxlint bans the packages that no file can import. These packages belong to some files only.
+      "restrictedDirectImportersDetection": [
+        // Only the entry point and the tests know the platform. A service asks for an Effect service.
+        { "modules": ["@effect/platform-*"], "allowImporters": ["src/main.ts", "test/**"] },
+        // The test tools stay out of the program.
+        { "modules": ["bun:test", "effect/testing*"], "allowImporters": ["test/**"] }
+      ]
     }
   ]
 }
