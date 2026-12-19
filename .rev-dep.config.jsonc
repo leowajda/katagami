@@ -15,7 +15,7 @@
 
       // Each file has a path from an entry point.
       "orphanFilesDetection": [
-        true,
+        { "enabled": true },
         // A file in src that only the tests import is dead code too.
         { "graphExclude": ["test/**"] },
         // A file in src that no test loads is an error: the coverage does not count it. A type import loads no file.
