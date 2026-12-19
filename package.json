@@ -15,14 +15,14 @@
     "start": "bun check"
   },
   "dependencies": {
-    "@effect/platform-bun": "4.2.0",
-    "effect": "4.2.0"
+    "@effect/platform-bun": "4.2.1",
+    "effect": "4.2.1"
   },
   "devDependencies": {
-    "@anomaly/tear": "0.2.0",
-    "@effect/tsgo": "0.74.4",
+    "@anomaly/tear": "0.3.1",
+    "@effect/tsgo": "0.77.1",
     "@types/bun": "1.4.5",
-    "oxlint": "1.96.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "rev-dep": "3.4.0",
     "typescript": "7.0.2"
