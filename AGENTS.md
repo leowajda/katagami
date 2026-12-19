@@ -74,4 +74,4 @@ No rule checks these, so check them yourself: a `throw`, the return type and the
 - **Simulation:** a model test in `test/sim/` for each service with state that two fibers can change. `bun test` runs one fiber order and can miss a race; `bun run sim` runs many. The test keeps a small model in `state`, and `check` compares the service with it.
   - Run `bun run sim` after each change to such a service: `bun check` does not run it.
   - A failure prints a command with a `--replay` token, which repeats the run. Start it with `bun` in front, and run it again after the correction.
-  - Generate text with `g.ascii()` or `g.alphanumeric()`. `g.string()` can give the character U+2028, which stops tear 0.2.0.
+  - Generate text with `g.ascii()` or `g.alphanumeric()`. `g.string()` can give the character U+2028, which stops tear 0.3.1.
