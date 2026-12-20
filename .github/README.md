@@ -4,8 +4,6 @@
 [![runtime](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fleowajda%2Fkatagami%2Fmaster%2Fpackage.json&query=%24.packageManager&label=runtime)](https://bun.com)
 [![license](https://img.shields.io/github/license/leowajda/katagami)](../LICENSE.md)
 
-# Katagami
-
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="../art/genesis-white.svg">
   <img alt="型紙 Katagami" src="../art/genesis-dark.svg">

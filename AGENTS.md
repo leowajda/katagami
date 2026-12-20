@@ -33,7 +33,7 @@ treeView-beta
     AGENTS.md
     CLAUDE.md ## link to AGENTS.md
     LICENSE.md ## AGPL-3.0
-    README.md ## commands
+    README.md ## commands; no title, and no sentence that starts with the name of the repository
     bun.lock ## exact versions
     %% Bun configuration: https://bun.com/docs/runtime/bunfig
     %% bun fmt: https://bun.com/docs/format
