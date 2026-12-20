@@ -1,6 +1,4 @@
-# Effect program
-
-An [Effect](https://effect.website) program for [Bun](https://bun.com), made from the [Katagami](https://github.com/leowajda/katagami) template.
+[Effect](https://effect.website) program for [Bun](https://bun.com), made from the [Katagami](https://github.com/leowajda/katagami) template.
 
 | Command       | What it does                                                                                     |
 | ------------- | ------------------------------------------------------------------------------------------------ |
