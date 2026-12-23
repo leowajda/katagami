@@ -5,8 +5,8 @@
 [![license](https://img.shields.io/github/license/leowajda/katagami)](../LICENSE.md)
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="../art/genesis-white.svg">
-  <img alt="型紙 Katagami" src="../art/genesis-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/genesis-white.svg">
+  <img alt="型紙 Katagami" src="assets/genesis-dark.svg">
 </picture>
 <br>
 <br>
