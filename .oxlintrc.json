@@ -33,6 +33,8 @@
     // TYPESCRIPT (typescript)
     // ────────────────────────────────────────────────────────────────────────
 
+    // Rejects return yield* in an Effect.fn that returns nothing. Replaced by noImplicitReturns in tsconfig.json.
+    "typescript/consistent-return": "off",
     // Replaced by typescript/no-empty-object-type.
     "typescript/no-empty-interface": "off",
     // Asks for the opposite of typescript/no-non-null-assertion.
@@ -50,6 +52,8 @@
     "typescript/explicit-member-accessibility": ["error", { "accessibility": "no-public" }],
     // Permits interface User extends Schema.Schema.Type<typeof User> {}, which names an inferred type.
     "typescript/no-empty-object-type": ["error", { "allowInterfaces": "with-single-extends" }],
+    // Permits a written type for a parameter with a default. Without it, a parameter of an Effect.fn is any.
+    "typescript/no-inferrable-types": ["error", { "ignoreParameters": true }],
     // Permits declare namespace, which holds only types.
     "typescript/no-namespace": ["error", { "allowDeclarations": true }],
     // A Promise is only a value at the edge, and Effect.tryPromise takes it without a written type.
@@ -79,6 +83,11 @@
         "allowRegExp": false
       }
     ],
+    // A switch over a union has each case and no default. A switch over a string or a number has a default.
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      { "allowDefaultCaseForExhaustiveSwitch": false, "requireDefaultForNonUnion": true }
+    ],
 
     // ────────────────────────────────────────────────────────────────────────
     // JAVASCRIPT (eslint)
@@ -86,6 +95,8 @@
 
     // Reports the same code as eslint/no-warning-comments.
     "eslint/capitalized-comments": "off",
+    // Asks for a default that no test can reach. Replaced by typescript/switch-exhaustiveness-check.
+    "eslint/default-case": "off",
     // A service, its Schema classes and its errors are classes in one module.
     "eslint/max-classes-per-file": "off",
     // Reports the same code as effecttsgo/global-console, and as effecttsgo/global-console-in-effect in Effect code.
@@ -148,6 +159,8 @@
         ]
       }
     ],
+    // A function returns its effect, and src/main.ts runs the program.
+    "eslint/no-restricted-properties": ["error", { "property": "runSync", "message": "Return the effect." }],
     // Permits _tag, the discriminant of each tagged value in Effect.
     "eslint/no-underscore-dangle": ["error", { "allow": ["_tag"] }],
     // Also reports a loop condition in a ternary that the loop never changes.
@@ -169,6 +182,8 @@
     "unicorn/max-nested-calls": "off",
     // Asks for a name for a default export, which import/no-default-export bans.
     "unicorn/no-anonymous-default-export": "off",
+    // Also reports Flag.map(parse) of effect/cli.
+    "unicorn/no-array-callback-reference": "off",
     // Also reports Array.forEach of Effect.
     "unicorn/no-array-for-each": "off",
     // In Array.map(users, format) of Effect, the second argument is the function, not this.
@@ -181,6 +196,8 @@
     "unicorn/number-literal-case": "off",
     // Asks for the opposite of node/no-top-level-await.
     "unicorn/prefer-top-level-await": "off",
+    // Its fix also changes "utf-8" in a comparison with a header, and no check sees the damage.
+    "unicorn/text-encoding-identifier-case": "off",
     // Schema.TaggedError<A>()(...) makes a class, not an error.
     "unicorn/throw-new-error": "off",
 
@@ -219,6 +236,8 @@
     "promise/prefer-await-to-callbacks": "off",
     // Effect.catch(...) is not a promise method.
     "promise/prefer-await-to-then": "off",
+    // Effect.catch(effect, recover) is not a promise method.
+    "promise/valid-params": "off",
 
     // ────────────────────────────────────────────────────────────────────────
     // NODE API (node)
@@ -226,6 +245,8 @@
 
     // Reports the same code as effecttsgo/process-env, and as effecttsgo/process-env-in-effect in Effect code.
     "node/no-process-env": "off",
+    // Reads only the end of a name, so it also reports Effect.failSync. Replaced by eslint/no-restricted-properties.
+    "node/no-sync": "off",
 
     // ────────────────────────────────────────────────────────────────────────
     // OXLINT (oxc)
@@ -237,6 +258,18 @@
     "oxc/no-rest-spread-properties": "off"
   },
   "overrides": [
+    {
+      // A test is a list of steps, so it can be longer than the program. A fixture can hold the null of a foreign format.
+      "files": ["test/**"],
+      "rules": {
+        // expect(yield* users.find(id)) is as clear as a name for one use.
+        "effecttsgo/yield-in-call-argument": "off",
+        "eslint/max-lines": ["error", { "max": 300 }],
+        "eslint/max-statements": ["error", { "max": 10 }],
+        "import/max-dependencies": "off",
+        "unicorn/no-null": "off"
+      }
+    },
     {
       "files": ["test/sim/**/*.tear.ts"],
       "rules": {
