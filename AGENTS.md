@@ -29,6 +29,7 @@ treeView-beta
     %% Oxlint configuration: https://oxc.rs/docs/guide/usage/linter/config.html
     %% Oxlint rules: https://oxc.rs/docs/guide/usage/linter/rules.html
     %% Effect rules: https://github.com/Effect-TS/tsgo/tree/main/docs/rules
+    %% Code patterns: https://eslint.org/docs/latest/rules/no-restricted-syntax
     .oxlintrc.json ## each category on; each entry is an exception, its reason in the comment above
     AGENTS.md
     CLAUDE.md ## link to AGENTS.md
@@ -54,7 +55,7 @@ treeView-beta
 
 ## Forms
 
-No rule checks these, so check them yourself: a `throw`, the return type and the name of an `Effect.fn`, `undefined` in a type, an error that is a plain string, data with no Schema, and an identifier with no brand.
+No rule checks these, so check them yourself: the name of an `Effect.fn`, `undefined` in a type, an error that is a plain string, and data with no Schema.
 
 - **Imports:** `import { Effect } from "effect"`. Each `import type` on its own line. A relative import names the file with its extension: `./Hello.ts`.
 - **Functions:** `Effect.fn("name")(function* (): Effect.fn.Return<A, E, R> { ... })`.

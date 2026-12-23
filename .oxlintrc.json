@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
+  "jsPlugins": [{ "name": "eslint-js", "specifier": "oxlint-plugin-eslint" }],
   "plugins": ["effecttsgo", "typescript", "eslint", "unicorn", "import", "promise", "node", "oxc"],
   "options": {
     "typeAware": true,
@@ -179,6 +180,22 @@
       { "property": "env", "message": "Use Config." },
       { "property": "runSync", "message": "Return the effect." }
     ],
+    // Three forms of AGENTS.md that no other rule checks. Each selector describes the code that is wrong.
+    "eslint-js/no-restricted-syntax": [
+      "error",
+      {
+        "selector": "VariableDeclarator > CallExpression:not([callee.property.name='gen']) > FunctionExpression[generator=true]:not([returnType])",
+        "message": "Write the return type: Effect.fn.Return<A, E, R>."
+      },
+      {
+        "selector": "ThrowStatement",
+        "message": "Fail with a Schema.TaggedError: return yield* NotFound.make({ id })."
+      },
+      {
+        "selector": "Property[key.name=/^id$|Id$/] > MemberExpression[object.name='Schema'][property.name=/String$|Int$|Number$/]",
+        "message": "Give the identifier a brand: Schema.String.pipe(Schema.brand(\"UserId\"))."
+      }
+    ],
     // Permits _tag, the discriminant of each tagged value in Effect.
     "eslint/no-underscore-dangle": ["error", { "allow": ["_tag"] }],
     // Also reports a loop condition in a ternary that the loop never changes.
@@ -284,6 +301,8 @@
       "rules": {
         // expect(yield* users.find(id)) is as clear as a name for one use.
         "effecttsgo/yield-in-call-argument": "off",
+        // These forms protect the program. A test reads encoded data, so its ids need no brand.
+        "eslint-js/no-restricted-syntax": "off",
         "eslint/max-lines": ["error", { "max": 300 }],
         "eslint/max-statements": ["error", { "max": 10 }],
         "import/max-dependencies": "off",
