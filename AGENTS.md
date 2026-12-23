@@ -62,7 +62,7 @@ No rule checks these, so check them yourself: a `throw`, the return type and the
 - **Comments:** none in code. The name carries the meaning.
 - **Data:** a Schema for each value that enters or leaves the program, a brand for each identifier.
 - **Errors:** a `Schema.TaggedError` class. No `throw`, no class that extends `Error`.
-- **Absence:** `Option`. No `null`, no `undefined`.
+- **Absence:** `Option`. No `null`, no `undefined`. A test can write the `null` of a foreign format.
 - **Services:** a `Context.Service` class. Key: the class name. Layer: a static property.
 - **Entry:** layers are provided and the program runs only in `src/main.ts`. Only this file and the tests import `@effect/platform-bun`: a service asks for the Effect service, such as `FileSystem`, and `src/main.ts` provides the Bun layer. Only the tests import `bun:test` and `effect/testing`.
 - **Architecture:** `src/` does not import `test/`, and no file imports `src/main.ts`. The import graph has no cycle, also not of types. When the program gets parts, add the boundary between them to `moduleBoundaries` in `.rev-dep.config.jsonc`, with a `name` that states the rule.
