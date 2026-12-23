@@ -50,6 +50,8 @@
     "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }],
     // A member is public with no word, so the word public is banned.
     "typescript/explicit-member-accessibility": ["error", { "accessibility": "no-public" }],
+    // Also reports String(cause) of an unknown value, which can give [object Object].
+    "typescript/no-base-to-string": ["error", { "checkUnknown": true }],
     // Permits interface User extends Schema.Schema.Type<typeof User> {}, which names an inferred type.
     "typescript/no-empty-object-type": ["error", { "allowInterfaces": "with-single-extends" }],
     // Permits a written type for a parameter with a default. Without it, a parameter of an Effect.fn is any.
@@ -99,7 +101,7 @@
     "eslint/default-case": "off",
     // A service, its Schema classes and its errors are classes in one module.
     "eslint/max-classes-per-file": "off",
-    // Reports the same code as effecttsgo/global-console, and as effecttsgo/global-console-in-effect in Effect code.
+    // Replaced by eslint/no-restricted-globals.
     "eslint/no-console": "off",
     // Asks for the opposite of import/consistent-type-specifier-style.
     "eslint/no-duplicate-imports": "off",
@@ -136,20 +138,32 @@
     "eslint/new-cap": ["error", { "capIsNew": false }],
     // Also reports a change to a property of a parameter.
     "eslint/no-param-reassign": ["error", { "props": true }],
-    // Bun APIs only through @effect/platform-bun. No Effect rule reports these globals.
+    // The platform only through Effect, also with globalThis in front. The Effect rules miss some uses of these names.
     "eslint/no-restricted-globals": [
       "error",
-      { "name": "Bun", "message": "Use @effect/platform-bun." },
-      { "name": "Buffer", "message": "Use Uint8Array." },
-      { "name": "performance", "message": "Use Clock." }
+      {
+        "checkGlobalObject": true,
+        "globals": [
+          { "name": "Bun", "message": "Use @effect/platform-bun." },
+          { "name": "Buffer", "message": "Use Uint8Array." },
+          { "name": "console", "message": "Use Console or Effect.log." },
+          { "name": "performance", "message": "Use Clock." },
+          { "name": "process", "message": "Use Config, Stdio or Terminal." }
+        ]
+      }
     ],
-    // Bun modules only through @effect/platform-bun, except the test runner. No package that Effect replaces.
+    // Bun and Node modules only through Effect. A test takes it from the helper, which has no skip and no only. No package that Effect replaces.
     "eslint/no-restricted-imports": [
       "error",
       {
-        "patterns": [{ "group": ["bun:*", "!bun:test"], "message": "Use @effect/platform-bun." }],
+        "patterns": [{ "group": ["bun:*", "node:*", "!bun:test"], "message": "Use effect or @effect/platform-bun." }],
         "paths": [
           { "name": "bun", "message": "Use @effect/platform-bun." },
+          {
+            "name": "bun:test",
+            "allowImportNames": ["afterAll", "expect", "expectTypeOf"],
+            "message": "Use the it of test/lib/effect.ts. It has no describe, skip or only."
+          },
           { "name": "axios", "message": "Use HttpClient from effect/http." },
           { "name": "fp-ts", "message": "Use Effect." },
           { "name": "lodash", "message": "Use Array, Record and String from effect." },
@@ -159,12 +173,18 @@
         ]
       }
     ],
-    // A function returns its effect, and src/main.ts runs the program.
-    "eslint/no-restricted-properties": ["error", { "property": "runSync", "message": "Return the effect." }],
+    // A function returns its effect, and src/main.ts runs the program. import.meta.env has the data of process.env.
+    "eslint/no-restricted-properties": [
+      "error",
+      { "property": "env", "message": "Use Config." },
+      { "property": "runSync", "message": "Return the effect." }
+    ],
     // Permits _tag, the discriminant of each tagged value in Effect.
     "eslint/no-underscore-dangle": ["error", { "allow": ["_tag"] }],
     // Also reports a loop condition in a ternary that the loop never changes.
     "eslint/no-unmodified-loop-condition": ["error", { "checkConditionalExpressions": true }],
+    // Also reports a parameter that nothing reads. The name _name permits it.
+    "eslint/no-unused-vars": ["error", { "args": "all", "argsIgnorePattern": "^_" }],
     // Permits a later class or constant in a function body: Schema.suspend(() => File).
     "eslint/no-use-before-define": ["error", { "classes": false, "variables": false }],
     // The empty term matches each comment, so the code has no comments.
@@ -214,7 +234,7 @@
     "import/group-exports": "off",
     // Asks for the opposite of import/no-default-export.
     "import/no-named-export": "off",
-    // effecttsgo/node-builtin-import reports the Node modules that Effect replaces.
+    // Replaced by eslint/no-restricted-imports.
     "import/no-nodejs-modules": "off",
     // A test imports the program with ../src/.
     "import/no-relative-parent-imports": "off",
@@ -243,7 +263,7 @@
     // NODE API (node)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as effecttsgo/process-env, and as effecttsgo/process-env-in-effect in Effect code.
+    // Replaced by eslint/no-restricted-globals.
     "node/no-process-env": "off",
     // Reads only the end of a name, so it also reports Effect.failSync. Replaced by eslint/no-restricted-properties.
     "node/no-sync": "off",
@@ -269,6 +289,11 @@
         "import/max-dependencies": "off",
         "unicorn/no-null": "off"
       }
+    },
+    {
+      // The helper is the one file that takes test from bun:test.
+      "files": ["test/lib/effect.ts"],
+      "rules": { "eslint/no-restricted-imports": "off" }
     },
     {
       "files": ["test/sim/**/*.tear.ts"],
