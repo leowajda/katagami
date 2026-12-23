@@ -38,7 +38,7 @@ treeView-beta
     %% Bun configuration: https://bun.com/docs/runtime/bunfig
     %% bun fmt: https://bun.com/docs/format
     bunfig.toml ## exact installs, isolated linker, no auto-install, seven-day release delay, random test order, coverage threshold, format options
-    package.json ## check: bun fmt --check, bun check --no-script, oxlint, rev-dep, bun test; sim: tear, 1000 random runs of each model test; rev-dep: the tool with its telemetry off; prepare: patches Oxlint with the Effect rules
+    package.json ## check: a search for disable comments, bun fmt --check, bun check --no-script, oxlint, rev-dep, bun test with CI=true (no only, no new snapshot); sim: tear, 1000 random runs of each model test; rev-dep: the tool with its telemetry off; prepare: patches Oxlint with the Effect rules
     %% TypeScript options: https://www.typescriptlang.org/tsconfig/
     %% Options of the Effect rules: https://github.com/Effect-TS/tsgo#plugin-options
     tsconfig.json ## strict types; options of the Effect rules
@@ -67,9 +67,9 @@ No rule checks these, so check them yourself: a `throw`, the return type and the
 - **Entry:** layers are provided and the program runs only in `src/main.ts`. Only this file and the tests import `@effect/platform-bun`: a service asks for the Effect service, such as `FileSystem`, and `src/main.ts` provides the Bun layer. Only the tests import `bun:test` and `effect/testing`.
 - **Architecture:** `src/` does not import `test/`, and no file imports `src/main.ts`. The import graph has no cycle, also not of types. When the program gets parts, add the boundary between them to `moduleBoundaries` in `.rev-dep.config.jsonc`, with a `name` that states the rule.
 - **Import graph:** `bun rev-dep imported-by --file src/Hello.ts` lists the files that import a file. `bun rev-dep files --entry-point src/main.ts` lists the files that an entry point loads. Start rev-dep only with `bun rev-dep`: that script turns its telemetry off.
-- **Platform:** `Effect.log` or `Console`, `Clock` or `DateTime`, `Config`, `HttpClient`, `FileSystem`. No `console`, `Date`, `process.env`, `fetch`, `node:fs`, `async`, `Promise`.
+- **Platform:** `Effect.log` or `Console`, `Clock` or `DateTime`, `Config`, `HttpClient`, `FileSystem`. No `console`, `Date`, `process`, `import.meta.env`, `fetch`, `node:` module, `async`, `Promise`.
 - **Bun:** `bun test`, `bun check`, `bun fmt`, `bun add`. Bun APIs only through `@effect/platform-bun`.
-- **Tests:** `it.effect` from `test/lib/effect.ts`. A test with no `expect` fails. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
+- **Tests:** `it.effect` from `test/lib/effect.ts`. A test with no `expect` fails. A type test is `expectTypeOf` at the top level of the file. Services: `const it = tester(layer)`. Two testers in one file: give each its own name.
 - **Properties:** `Arbitrary.checkEffect(Arbitrary.schema(S), property)`, then `expect(Arbitrary.formatCheckFailure(result)).toBeUndefined()`. Use it for each Schema and each pure rule.
 - **Simulation:** a model test in `test/sim/` for each service with state that two fibers can change. `bun test` runs one fiber order and can miss a race; `bun run sim` runs many. The test keeps a small model in `state`, and `check` compares the service with it.
   - Run `bun run sim` after each change to such a service: `bun check` does not run it.
