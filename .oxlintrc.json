@@ -26,8 +26,6 @@
     "effecttsgo/missing-pipeable-signature": "off",
     // Asks for a layer outside its service class, so that a bundler can drop it. Here the layer is a static property of the class.
     "effecttsgo/no-static-layer-on-service": "off",
-    // Replaced by effecttsgo/global-json.
-    "effecttsgo/prefer-schema-over-json": "off",
     // Half of Effect 4 is unstable, also its Bun runtime and its test services. The exact versions in package.json keep it fixed.
     "effecttsgo/unstable-api-usage": "off",
 
@@ -35,20 +33,14 @@
     // TYPESCRIPT (typescript)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as typescript/explicit-function-return-type.
-    "typescript/explicit-module-boundary-types": "off",
     // Replaced by typescript/no-empty-object-type.
     "typescript/no-empty-interface": "off",
-    // Reports the same code as typescript/no-require-imports.
-    "typescript/no-var-requires": "off",
     // Asks for the opposite of typescript/no-non-null-assertion.
     "typescript/non-nullable-type-assertion-style": "off",
     // Effect, Layer, Option and Schema are not read-only at each level, and code cannot change them.
     "typescript/prefer-readonly-parameter-types": "off",
     // Asks for the opposite of effecttsgo/async-function.
     "typescript/promise-function-async": "off",
-    // Reports the same code as effecttsgo/async-function.
-    "typescript/require-await": "off",
 
     // Array<A> and ReadonlyArray<A>, the form of the Effect code base.
     "typescript/array-type": ["error", { "default": "generic", "readonly": "generic" }],
@@ -92,8 +84,6 @@
     // JAVASCRIPT (eslint)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as effecttsgo/unnecessary-arrow-block.
-    "eslint/arrow-body-style": "off",
     // Reports the same code as eslint/no-warning-comments.
     "eslint/capitalized-comments": "off",
     // A service, its Schema classes and its errors are classes in one module.
@@ -104,20 +94,12 @@
     "eslint/no-duplicate-imports": "off",
     // The call names the number: Duration.seconds(30).
     "eslint/no-magic-numbers": "off",
-    // Reports the same code as unicorn/no-negated-condition.
-    "eslint/no-negated-condition": "off",
     // A Schema and its type share one name: const UserId and type UserId.
     "eslint/no-redeclare": "off",
     // Asks for the opposite of unicorn/prefer-ternary.
     "eslint/no-ternary": "off",
-    // Reports the same code as typescript/only-throw-error.
-    "eslint/no-throw-literal": "off",
     // The type check reports a name that is not defined, and it knows the globals of Bun.
     "eslint/no-undef": "off",
-    // Reports the same code as typescript/prefer-promise-reject-errors.
-    "eslint/prefer-promise-reject-errors": "off",
-    // Reports the same code as effecttsgo/async-function.
-    "eslint/require-await": "off",
     // bun fmt sorts the imports.
     "eslint/sort-imports": "off",
     // The key order of a Schema.Struct is the field order of the encoded value.
@@ -181,21 +163,21 @@
     // MODERN JAVASCRIPT (unicorn)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as effecttsgo/extends-native-error.
+    // Also reports a class that extends Data.Error.
     "unicorn/custom-error-definition": "off",
     // A Schema is a tree of nested calls.
     "unicorn/max-nested-calls": "off",
-    // Reports the same code as import/no-default-export.
+    // Asks for a name for a default export, which import/no-default-export bans.
     "unicorn/no-anonymous-default-export": "off",
-    // Reports the same code as effecttsgo/prefer-effect-array.
+    // Also reports Array.forEach of Effect.
     "unicorn/no-array-for-each": "off",
     // In Array.map(users, format) of Effect, the second argument is the function, not this.
     "unicorn/no-array-method-this-argument": "off",
-    // Reports the same code as effecttsgo/prefer-effect-array.
+    // Also reports Array.reduce(0, Number.sum) of Effect.
     "unicorn/no-array-reduce": "off",
-    // Reports the same code as eslint/no-nested-ternary.
+    // Asks for parentheses that bun fmt removes.
     "unicorn/no-nested-ternary": "off",
-    // bun fmt sets the case of number literals.
+    // Asks for 0xFF. bun fmt writes 0xff.
     "unicorn/number-literal-case": "off",
     // Asks for the opposite of node/no-top-level-await.
     "unicorn/prefer-top-level-await": "off",
@@ -213,18 +195,12 @@
     "import/exports-last": "off",
     // Each declaration has its own export, so a Schema and its type stay together.
     "import/group-exports": "off",
-    // Reports the same code as unicorn/prefer-module.
-    "import/no-commonjs": "off",
-    // Replaced by circularImportsDetection in .rev-dep.config.jsonc, which also reports a cycle of type imports.
-    "import/no-cycle": "off",
     // Asks for the opposite of import/no-default-export.
     "import/no-named-export": "off",
     // effecttsgo/node-builtin-import reports the Node modules that Effect replaces.
     "import/no-nodejs-modules": "off",
     // A test imports the program with ../src/.
     "import/no-relative-parent-imports": "off",
-    // Replaced by circularImportsDetection in .rev-dep.config.jsonc.
-    "import/no-self-import": "off",
     // Asks for the opposite of import/no-default-export.
     "import/prefer-default-export": "off",
 
@@ -237,7 +213,7 @@
     // PROMISES (promise)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as effecttsgo/new-promise.
+    // Asks for async and await, which effecttsgo/async-function bans.
     "promise/avoid-new": "off",
     // Effect.catch((error) => ...) is not a Node callback.
     "promise/prefer-await-to-callbacks": "off",
@@ -255,8 +231,6 @@
     // OXLINT (oxc)
     // ────────────────────────────────────────────────────────────────────────
 
-    // Reports the same code as effecttsgo/async-function.
-    "oxc/no-async-await": "off",
     // Bun parses ?.
     "oxc/no-optional-chaining": "off",
     // Asks for the opposite of eslint/prefer-object-spread.
