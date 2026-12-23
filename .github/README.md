@@ -49,21 +49,17 @@ it.effect("writes the greeting to the console", () =>
 ## To do
 
 - [ ] Report data that has no [Schema]. Today a plain `interface` for the data of the program gets no report.
-- [ ] Report the generator of an [`Effect.fn`] that has no [`Effect.fn.Return`] type. [`typescript/explicit-function-return-type`] does not check a function that is an argument.
-- [ ] Ban a `class` outside [Effect], a `throw` and a loop. [Oxlint] has no `no-restricted-syntax`.
+- [ ] Ban a `class` outside [Effect] and a loop.
 
 [Bun]: https://bun.com
 [`bun fmt`]: https://bun.com/docs/format
 [`bun test`]: https://bun.com/docs/test
 [Effect]: https://effect.website
 [Schema]: https://effect.website/docs/v4/schema/introduction
-[`Effect.fn`]: https://effect.website/docs/v4/api/effect/Effect#fn-variable
-[`Effect.fn.Return`]: https://effect.website/docs/v4/api/effect/Effect#fn-namespace
 [`Layer`]: https://effect.website/docs/v4/api/effect/Layer
 [`TestClock`]: https://effect.website/docs/v4/api/effect/testing/TestClock
 [`TestConsole`]: https://effect.website/docs/v4/api/effect/testing/TestConsole
 [Oxlint]: https://oxc.rs/docs/guide/usage/linter
-[`typescript/explicit-function-return-type`]: https://oxc.rs/docs/guide/usage/linter/rules/typescript/explicit-function-return-type.html
 [TypeScript 7]: https://github.com/microsoft/typescript-go
 [rev-dep]: https://rev-dep.com
 [tear]: https://github.com/anomalyco/tear
